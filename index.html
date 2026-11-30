@@ -1,0 +1,3301 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Bé Văn Minh - Lớp 2</title>
+
+  <!-- iOS Safari PWA & Home Screen Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Bé Văn Minh" />
+  <meta name="theme-color" content="#E0F2FE" />
+  <meta name="description" content="Ứng dụng giáo dục kỹ năng sống văn minh, lễ phép và có trách nhiệm dành cho học sinh lớp 2." />
+
+  <!-- Inline SVG Favicon & Apple Touch Icon (No external files needed) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%2338BDF8'/%3E%3Ccircle cx='50' cy='50' r='32' fill='%23FDE047'/%3E%3Ccircle cx='40' cy='45' r='4' fill='%231E293B'/%3E%3Ccircle cx='60' cy='45' r='4' fill='%231E293B'/%3E%3Cpath d='M36 58 Q50 70 64 58' stroke='%231E293B' stroke-width='4.5' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='33' cy='54' r='4' fill='%23FB7185' opacity='0.6'/%3E%3Ccircle cx='67' cy='54' r='4' fill='%23FB7185' opacity='0.6'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2338BDF8'/%3E%3Ccircle cx='50' cy='50' r='32' fill='%23FDE047'/%3E%3Ccircle cx='40' cy='45' r='4' fill='%231E293B'/%3E%3Ccircle cx='60' cy='45' r='4' fill='%231E293B'/%3E%3Cpath d='M36 58 Q50 70 64 58' stroke='%231E293B' stroke-width='4.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Nunito & Quicksand for clear Vietnamese legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Nunito', 'Quicksand', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            display: ['Quicksand', 'Nunito', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FFFDF7',
+            skySoft: '#E0F2FE',
+            mintSoft: '#DCFCE7',
+            sunSoft: '#FEF3C7',
+          },
+          boxShadow: {
+            soft: '0 8px 24px -6px rgba(14, 116, 144, 0.12)',
+            card: '0 4px 16px -4px rgba(15, 23, 42, 0.08)',
+            pill: '0 3px 10px -2px rgba(245, 158, 11, 0.25)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Safe area helpers & gentle animations for children's UX */
+    html, body {
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    .safe-top {
+      padding-top: max(0.75rem, env(safe-area-inset-top));
+    }
+    .safe-bottom {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+    .pb-nav-safe {
+      padding-bottom: calc(5.75rem + env(safe-area-inset-bottom));
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      70% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes shakeGentle {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    @keyframes stampDrop {
+      0% { transform: scale(1.6) rotate(-12deg); opacity: 0; }
+      60% { transform: scale(0.95) rotate(-4deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-3deg); opacity: 1; }
+    }
+    .animate-pop { animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .animate-shake { animation: shakeGentle 0.32s ease-in-out; }
+    .animate-stamp { animation: stampDrop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+
+<body class="bg-gradient-to-b from-sky-50 via-amber-50/40 to-emerald-50/40 text-slate-800 font-sans min-h-screen overflow-x-hidden selection:bg-amber-200">
+  <!-- Fullscreen Confetti Canvas -->
+  <canvas id="confetti-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col gap-2 items-center"></div>
+
+  <!-- Sticky Global Header -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-sky-100 shadow-sm safe-top">
+    <div class="max-w-4xl mx-auto px-3 sm:px-5 pb-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Child Greeting & Rank -->
+        <button id="btn-edit-name" type="button" class="flex items-center gap-2.5 text-left group rounded-2xl p-1 -ml-1 hover:bg-sky-50 active:scale-95 transition">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-sky-400 to-cyan-500 flex items-center justify-center text-2xl shadow-sm border-2 border-white shrink-0">
+            <span id="header-rank-icon">🌱</span>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <h1 class="font-display font-extrabold text-base sm:text-lg text-slate-800 truncate leading-tight">
+                Chào <span id="header-child-name" class="text-sky-600">Bé Ngoan</span>!
+              </h1>
+              <span class="text-xs text-slate-400 group-hover:text-sky-500" title="Đổi tên bé">✏️</span>
+            </div>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <span id="header-rank-title" class="inline-flex items-center text-[11px] sm:text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 truncate">
+                Hạt Giống Nhỏ
+              </span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Stars, Streak & Sound Toggle -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div class="flex items-center gap-1 bg-amber-100 border border-amber-200 px-2.5 py-1.5 rounded-full shadow-pill" title="Số sao hiện có">
+            <span class="text-sm sm:text-base leading-none">⭐</span>
+            <span id="header-stars" class="font-extrabold text-sm sm:text-base text-amber-800 leading-none">0</span>
+          </div>
+          <div class="flex items-center gap-1 bg-orange-100 border border-orange-200 px-2.5 py-1.5 rounded-full" title="Chuỗi ngày chăm ngoan liên tiếp">
+            <span class="text-sm sm:text-base leading-none">🔥</span>
+            <span id="header-streak" class="font-extrabold text-sm sm:text-base text-orange-700 leading-none">0</span>
+          </div>
+          <button id="btn-sound-toggle" type="button" aria-label="Bật tắt âm thanh"
+            class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-sky-100 hover:bg-sky-200 active:scale-95 text-sky-700 flex items-center justify-center text-lg transition border border-sky-200">
+            🔊
+          </button>
+        </div>
+      </div>
+
+      <!-- Desktop Top Navigation (Visible on md+) -->
+      <nav id="desktop-nav" class="hidden md:grid grid-cols-4 gap-2 mt-3 pt-2.5 border-t border-slate-100">
+        <button data-tab="today" class="nav-btn-desktop flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl font-bold text-sm transition">
+          <span class="text-lg">☀️</span><span>Hôm Nay</span>
+        </button>
+        <button data-tab="check" class="nav-btn-desktop flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl font-bold text-sm transition">
+          <span class="text-lg">✅</span><span>Kiểm Tra</span>
+        </button>
+        <button data-tab="map" class="nav-btn-desktop flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl font-bold text-sm transition">
+          <span class="text-lg">🗺️</span><span>30 Ngày</span>
+        </button>
+        <button data-tab="rewards" class="nav-btn-desktop flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl font-bold text-sm transition">
+          <span class="text-lg">🎁</span><span>Đổi Quà &amp; Ba Mẹ</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="app-main" class="max-w-4xl mx-auto px-3 sm:px-5 pt-4 pb-nav-safe md:pb-12">
+    <!-- Dynamic Tab Views are rendered here -->
+    <section id="tab-today" class="tab-panel space-y-4"></section>
+    <section id="tab-check" class="tab-panel hidden space-y-4"></section>
+    <section id="tab-map" class="tab-panel hidden space-y-5"></section>
+    <section id="tab-rewards" class="tab-panel hidden space-y-5"></section>
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar (Fixed on small screens) -->
+  <nav id="mobile-nav" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-sky-100 shadow-[0_-4px_20px_rgba(15,23,42,0.06)] safe-bottom">
+    <div class="grid grid-cols-4 gap-1 px-2 pt-1.5">
+      <button data-tab="today" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-2xl transition active:scale-95">
+        <span class="text-xl leading-none mb-1">☀️</span>
+        <span class="text-[11px] font-extrabold leading-tight">Hôm Nay</span>
+      </button>
+      <button data-tab="check" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-2xl transition active:scale-95">
+        <span class="text-xl leading-none mb-1">✅</span>
+        <span class="text-[11px] font-extrabold leading-tight">Kiểm Tra</span>
+      </button>
+      <button data-tab="map" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-2xl transition active:scale-95">
+        <span class="text-xl leading-none mb-1">🗺️</span>
+        <span class="text-[11px] font-extrabold leading-tight">30 Ngày</span>
+      </button>
+      <button data-tab="rewards" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-2xl transition active:scale-95">
+        <span class="text-xl leading-none mb-1">🎁</span>
+        <span class="text-[11px] font-extrabold leading-tight">Quà &amp; Ba Mẹ</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Reusable Custom Modal Dialog (Never uses browser alert/confirm) -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div id="custom-modal-card" class="bg-white rounded-3xl shadow-2xl w-full max-w-md p-5 sm:p-6 border-2 border-sky-100 animate-pop max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3 mb-3">
+        <h3 id="modal-title" class="font-display font-extrabold text-xl text-slate-800"></h3>
+        <button id="modal-close-x" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center font-bold">✕</button>
+      </div>
+      <div id="modal-body" class="text-slate-600 text-sm sm:text-base"></div>
+      <div id="modal-actions" class="mt-5 flex flex-wrap justify-end gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. CONSTANTS, CATEGORIES, RANKS & COMPLETE 30 LESSONS CURRICULUM
+         ===================================================================== */
+      const STORAGE_KEY = 'be_van_minh_lop2_v1';
+
+      const CATEGORIES = {
+        polite: {
+          id: 'polite',
+          name: 'Lễ phép & Giao tiếp',
+          shortName: 'Lễ phép',
+          icon: '🙏',
+          badgeClass: 'bg-sky-100 text-sky-700 border-sky-200',
+          bgSoft: 'bg-sky-50'
+        },
+        responsible: {
+          id: 'responsible',
+          name: 'Sống có trách nhiệm',
+          shortName: 'Trách nhiệm',
+          icon: '🎒',
+          badgeClass: 'bg-amber-100 text-amber-800 border-amber-200',
+          bgSoft: 'bg-amber-50'
+        },
+        public: {
+          id: 'public',
+          name: 'Văn minh nơi công cộng',
+          shortName: 'Công cộng',
+          icon: '🚦',
+          badgeClass: 'bg-emerald-100 text-emerald-700 border-emerald-200',
+          bgSoft: 'bg-emerald-50'
+        },
+        love: {
+          id: 'love',
+          name: 'Yêu thương & Chia sẻ',
+          shortName: 'Yêu thương',
+          icon: '❤️',
+          badgeClass: 'bg-rose-100 text-rose-700 border-rose-200',
+          bgSoft: 'bg-rose-50'
+        }
+      };
+
+      const RANKS = [
+        { min: 0, title: 'Hạt Giống Nhỏ', icon: '🌱' },
+        { min: 30, title: 'Chồi Non Lễ Phép', icon: '🌿' },
+        { min: 80, title: 'Bông Hoa Văn Minh', icon: '🌸' },
+        { min: 150, title: 'Ngôi Sao Trách Nhiệm', icon: '⭐' },
+        { min: 250, title: 'Đại Sứ Văn Minh', icon: '👑' }
+      ];
+
+      const PROUD_QUICK_TAGS = [
+        '🍽️ Rửa bát/phụ việc nhà',
+        '🤝 Chia sẻ với bạn/em',
+        '🗑️ Nhặt rác bỏ vào thùng',
+        '📚 Tự học không cần nhắc',
+        '📖 Đọc sách'
+      ];
+
+      const DEFAULT_CHECKLIST = [
+        { id: 'c1', timeSlot: 'morning', icon: '🪥', text: 'Tự dậy đúng giờ & đánh răng rửa mặt' },
+        { id: 'c2', timeSlot: 'morning', icon: '🛏️', text: 'Tự gấp chăn màn' },
+        { id: 'c3', timeSlot: 'morning', icon: '👋', text: 'Chào ông bà bố mẹ trước khi đi học' },
+
+        { id: 'c4', timeSlot: 'school', icon: '🙋', text: 'Tập trung nghe giảng & giơ tay phát biểu' },
+        { id: 'c5', timeSlot: 'school', icon: '🗑️', text: 'Không vứt rác bừa bãi' },
+        { id: 'c6', timeSlot: 'school', icon: '🤝', text: 'Hòa đồng lễ phép với thầy cô và bạn bè' },
+        { id: 'c7', timeSlot: 'school', icon: '📝', text: 'Tự giác hoàn thành bài tập về nhà' },
+
+        { id: 'c8', timeSlot: 'evening', icon: '👟', text: 'Cất giày dép & cặp sách đúng chỗ' },
+        { id: 'c9', timeSlot: 'evening', icon: '🧹', text: 'Giúp bố mẹ một việc nhỏ vừa sức' },
+        { id: 'c10', timeSlot: 'evening', icon: '💐', text: 'Nói lời cảm ơn/xin lỗi đúng lúc' },
+        { id: 'c11', timeSlot: 'evening', icon: '🎒', text: 'Tự soạn sách vở cho ngày mai' },
+        { id: 'c12', timeSlot: 'evening', icon: '🌙', text: 'Đi ngủ đúng giờ' }
+      ];
+
+      const DEFAULT_REWARDS = [
+        { id: 'r1', icon: '🍜', title: 'Chọn món ăn tối yêu thích', cost: 15 },
+        { id: 'r2', icon: '📺', title: 'Thêm 20 phút xem hoạt hình cuối tuần', cost: 30 },
+        { id: 'r3', icon: '📚', title: 'Đi công viên hoặc nhà sách mua truyện', cost: 50 },
+        { id: 'r4', icon: '🎁', title: 'Món đồ chơi hoặc quà bí mật', cost: 100 }
+      ];
+
+      /* Complete 30 Lessons Database (Each with story, 3 takeaways, and 2 scenario quizzes) */
+      const LESSONS = [
+        // ==================== NHÓM 1: LỄ PHÉP & GIAO TIẾP (1 - 8) ====================
+        {
+          id: 1,
+          category: 'polite',
+          icon: '☀️',
+          title: 'Lời chào buổi sáng ấm áp',
+          story: 'Sáng nay, bạn Minh lớp 2A bước xuống nhà, thấy ông nội đang tưới cây và mẹ đang nấu bữa sáng. Minh mỉm cười thật tươi, khoanh tay lễ phép nói: "Cháu chào ông ạ! Con chào mẹ ạ!". Khi tới cổng trường, Minh lại cúi đầu chào bác bảo vệ và cô giáo chủ nhiệm. Ai cũng mỉm cười khen Minh là cậu bé văn minh, mang lại niềm vui cho cả buổi sáng.',
+          remember: [
+            'Gặp người lớn, bé luôn mỉm cười, nhìn vào người đối diện và chào to, rõ ràng.',
+            'Trước khi đi học và khi về nhà, nhớ thưa gửi ông bà, bố mẹ đầy đủ.',
+            'Chào cả cô chú hàng xóm, bác bảo vệ và thầy cô ở trường để lan tỏa niềm vui.'
+          ],
+          quiz: [
+            {
+              question: 'Khi bước vào cổng trường và nhìn thấy bác bảo vệ đang đứng trực, con nên làm gì?',
+              options: [
+                'Chạy thật nhanh vào lớp vì sợ muộn, không cần chào.',
+                'Đứng lại một chút, mỉm cười lễ phép nói: "Cháu chào bác ạ!".',
+                'Chỉ gật đầu nhẹ rồi đi thẳng.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Tuyệt vời! Bác bảo vệ sẽ rất vui khi nhận được lời chào lễ phép của con.',
+              feedbackWrong: 'Lời chào buổi sáng giúp mọi người cảm thấy được tôn trọng và vui vẻ. Con hãy thử chọn cách chào thật lễ phép nhé!'
+            },
+            {
+              question: 'Khi đi học về đến nhà, thấy bố mẹ đang bận ở bếp, con nên làm thế nào?',
+              options: [
+                'Đi thẳng vào phòng cất cặp và bật tivi xem ngay.',
+                'Đứng ngoài cửa gọi to để bố mẹ ra mở cặp cho mình.',
+                'Vào nhà lễ phép khoanh tay nói: "Con thưa bố mẹ con mới đi học về ạ!".'
+              ],
+              correctIndex: 2,
+              feedbackCorrect: 'Chính xác! Thưa gửi khi đi về là thói quen cực kỳ ngoan ngoãn của học sinh lớp 2.',
+              feedbackWrong: 'Đi về nhà mà không thưa gửi sẽ khiến bố mẹ lo lắng hoặc buồn đấy. Con chọn lại câu trả lời lễ phép hơn nhé!'
+            }
+          ]
+        },
+        {
+          id: 2,
+          category: 'polite',
+          icon: '💐',
+          title: 'Phép màu của "Cảm ơn" và "Xin lỗi"',
+          story: 'Giờ ra chơi, Lan vô tình chạy nhanh nên va vào vai bạn Nam làm rơi hộp bút của bạn xuống sàn. Lan vội dừng lại, cúi xuống nhặt từng chiếc bút giúp bạn và chân thành nói: "Mình xin lỗi Nam nhé, mình chạy không cẩn thận!". Nam mỉm cười đáp: "Không sao đâu, cảm ơn Lan đã nhặt giúp mình!". Nhờ hai câu nói kỳ diệu ấy, cả hai bạn vẫn vui vẻ chơi cùng nhau.',
+          remember: [
+            'Luôn nói "Cảm ơn" khi được ai đó giúp đỡ, tặng quà hoặc khen ngợi.',
+            'Nói "Xin lỗi" ngay lập tức khi mình vô tình làm sai hoặc làm phiền người khác.',
+            'Đi kèm lời xin lỗi là hành động sửa sai chân thành, không đổ lỗi.'
+          ],
+          quiz: [
+            {
+              question: 'Con mượn cục tẩy của bạn cùng bàn và dùng xong rồi. Khi trả lại, con nên nói gì?',
+              options: [
+                'Đặt cục tẩy lên bàn bạn rồi quay đi làm việc khác.',
+                'Đưa tận tay bạn và nói: "Cảm ơn bạn đã cho mình mượn tẩy nhé!".',
+                'Nói nhỏ: "Tẩy của bạn hơi bẩn đấy".'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Xuất sắc! Lời cảm ơn chân thành giúp tình bạn thêm gắn bó và ấm áp.',
+              feedbackWrong: 'Khi bạn đã tốt bụng giúp mình, chúng ta cần nói lời cảm ơn rõ ràng. Con chọn lại nhé!'
+            },
+            {
+              question: 'Con lỡ tay làm đổ cốc nước lọc ra bàn ăn khi đang lấy cơm. Con nên ứng xử ra sao?',
+              options: [
+                'Vội nói "Con xin lỗi mẹ ạ!" rồi đi lấy khăn sạch lau khô bàn ngay.',
+                'Im lặng đi chỗ khác coi như không biết gì.',
+                'Đổ lỗi tại chiếc cốc trơn quá.'
+              ],
+              correctIndex: 0,
+              feedbackCorrect: 'Hoan hô! Biết xin lỗi và chủ động khắc phục là biểu hiện của em bé rất trưởng thành.',
+              feedbackWrong: 'Ai cũng có lúc lỡ tay, điều quan trọng là dũng cảm xin lỗi và giúp dọn dẹp. Con thử chọn lại nhé!'
+            }
+          ]
+        },
+        {
+          id: 3,
+          category: 'polite',
+          icon: '👂',
+          title: 'Lắng nghe không nói leo',
+          story: 'Buổi tối, bố đang kể chuyện công việc với ông nội thì bé Bo chạy tới định khoe bức tranh vừa vẽ. Thấy bố đang nói dở câu, Bo không cắt ngang mà đứng ngoan đợi bố nói hết. Đợi khi ông và bố dừng lời, Bo mới lễ phép nói: "Thưa ông, thưa bố, con xin phép khoe bức tranh con mới vẽ ạ!". Bố xoa đầu Bo khen con rất biết lắng nghe và lịch sự.',
+          remember: [
+            'Khi người lớn hoặc bạn bè đang nói, hãy chăm chú lắng nghe, không cắt ngang lời.',
+            'Trong lớp học, muốn phát biểu hãy giơ tay ngay ngắn chờ cô giáo mời.',
+            'Nếu có việc thực sự khẩn cấp, hãy nhẹ nhàng nói: "Thưa bố/cô, con xin phép nói một chút ạ".'
+          ],
+          quiz: [
+            {
+              question: 'Trong lớp, cô giáo đang giảng bài mà con đột nhiên nhớ ra một câu chuyện rất vui muốn kể. Con nên làm gì?',
+              options: [
+                'Nói chen vào ngay để cả lớp cùng nghe cho vui.',
+                'Quay sang thì thầm to với bạn bên cạnh.',
+                'Giữ trật tự lắng nghe cô giảng xong, đến giờ ra chơi mới kể cho bạn nghe.'
+              ],
+              correctIndex: 2,
+              feedbackCorrect: 'Đúng rồi! Lắng nghe cô giảng giúp con hiểu bài và tôn trọng cả lớp.',
+              feedbackWrong: 'Nói chen hoặc nói chuyện riêng khi cô đang giảng sẽ làm ảnh hưởng đến cô và các bạn. Con chọn lại nhé!'
+            },
+            {
+              question: 'Mẹ đang nói chuyện điện thoại với bà ngoại mà con muốn hỏi mẹ chiếc kéo ở đâu. Con nên làm gì?',
+              options: [
+                'Kéo áo mẹ liên tục và gọi to "Mẹ ơi kéo đâu rồi!".',
+                'Kiên nhẫn chờ mẹ nghe xong điện thoại rồi mới nhẹ nhàng hỏi mẹ.',
+                'Tự ý lục tung tất cả các ngăn tủ lên.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Giỏi lắm! Kiên nhẫn chờ đợi là phép lịch sự rất đáng khen.',
+              feedbackWrong: 'Khi mẹ đang nghe điện thoại, việc gọi to hay kéo áo sẽ khiến mẹ không nghe rõ bà nói. Con thử chọn lại nhé!'
+            }
+          ]
+        },
+        {
+          id: 4,
+          category: 'polite',
+          icon: '🚪',
+          title: 'Gõ cửa trước khi vào phòng',
+          story: 'Chiều thứ Bảy, bé Bống muốn sang phòng anh hai mượn bộ bút sáp màu. Thấy cửa phòng anh đang đóng, Bống không đẩy cửa xông vào ngay mà đưa tay gõ nhẹ ba tiếng "Cốc, cốc, cốc!". Đợi anh hai vọng ra: "Vào đi Bống ơi!", Bống mới nhẹ nhàng mở cửa bước vào. Anh hai rất vui vì Bống biết tôn trọng không gian riêng của người khác.',
+          remember: [
+            'Luôn gõ cửa nhẹ nhàng 2–3 tiếng trước khi vào phòng đóng cửa.',
+            'Chỉ mở cửa bước vào khi người bên trong đã trả lời đồng ý.',
+            'Khi đóng mở cửa, hãy cầm tay nắm thật nhẹ nhàng, không đóng sầm gây tiếng ồn.'
+          ],
+          quiz: [
+            {
+              question: 'Con muốn vào phòng làm việc của bố để nhờ bố xem bài toán, nhưng cửa đang khép kín. Con làm gì trước tiên?',
+              options: [
+                'Gõ cửa nhẹ nhàng và chờ bố trả lời rồi mới mở cửa vào.',
+                'Đẩy mạnh cửa bước vào ngay vì đây là nhà mình.',
+                'Đập cửa thật to cho bố giật mình.'
+              ],
+              correctIndex: 0,
+              feedbackCorrect: 'Chuẩn không cần chỉnh! Gõ cửa là phép lịch sự tối thiểu giúp tôn trọng mọi người trong gia đình.',
+              feedbackWrong: 'Dù là người thân trong nhà, mọi người vẫn cần sự riêng tư khi làm việc hoặc nghỉ ngơi. Con chọn lại nhé!'
+            },
+            {
+              question: 'Ở trường, con cần vào phòng hội đồng gặp cô giáo để nộp sổ trực nhật. Cách nào là văn minh nhất?',
+              options: [
+                'Chạy thẳng vào bàn cô giáo đang ngồi.',
+                'Đứng ngoài cửa gõ nhẹ, khoanh tay nói: "Thưa các thầy cô, em xin phép vào phòng ạ!".',
+                'Đứng ngoài cửa gọi to tên cô.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Rất lễ phép! Thầy cô nào cũng sẽ quý mến học sinh lịch sự như con.',
+              feedbackWrong: 'Khi vào phòng làm việc của thầy cô, chúng mình cần gõ cửa và xin phép rõ ràng. Con thử lại nhé!'
+            }
+          ]
+        },
+        {
+          id: 5,
+          category: 'polite',
+          icon: '🍚',
+          title: 'Ăn uống lịch sự trên bàn ăn',
+          story: 'Bữa cơm tối đã dọn xong, thơm phức mùi canh chua và cá kho. Bé An không cầm đũa gắp ngay mà lễ phép mời: "Cháu mời ông bà ăn cơm, con mời bố mẹ ăn cơm ạ!". Trong lúc ăn, An nhai nhỏ nhẹ, khép miệng và không vừa nhai vừa nói. Ăn xong, An đặt bát đũa ngay ngắn rồi tự tay bê bát của mình ra bồn rửa.',
+          remember: [
+            'Luôn mời ông bà, bố mẹ và người lớn tuổi trước khi cầm đũa ăn cơm.',
+            'Ăn gọn gàng, nhai nhỏ nhẹ, không vừa nhai vừa nói chuyện và không bới chọn thức ăn.',
+            'Lấy lượng thức ăn vừa đủ ăn hết, không lãng phí hạt cơm công sức người làm ra.'
+          ],
+          quiz: [
+            {
+              question: 'Trên mâm cơm có món sườn xào chua ngọt con rất thích, con nên gắp thức ăn như thế nào?',
+              options: [
+                'Dùng đũa đảo tung đĩa thức ăn để tìm miếng ngon nhất.',
+                'Gắp gọn gàng miếng ở phía gần mình, lấy từng miếng vừa ăn.',
+                'Gắp hết một nửa đĩa vào bát mình trước.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Tuyệt vời! Gắp gọn gàng miếng gần mình vừa sạch sẽ lại lịch sự với cả nhà.',
+              feedbackWrong: 'Đảo bới đĩa thức ăn hoặc gắp quá nhiều sẽ làm mất lịch sự trên bàn ăn. Con chọn lại nhé!'
+            },
+            {
+              question: 'Khi đang nhai cơm trong miệng mà có câu chuyện hay muốn kể cho bố mẹ, con nên làm gì?',
+              options: [
+                'Nói ngay kẻo quên, dù miệng vẫn đang đầy cơm.',
+                'Nuốt hết thức ăn trong miệng rồi mới nói chuyện rõ ràng.',
+                'Chỉ tay vào tivi và hét to.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Chính xác! Nuốt xong mới nói vừa lịch sự lại tránh bị nghẹn, sặc thức ăn.',
+              feedbackWrong: 'Vừa nhai vừa nói rất dễ bị sặc và trông chưa đẹp mắt. Con chọn lại cách lịch sự hơn nhé!'
+            }
+          ]
+        },
+        {
+          id: 6,
+          category: 'polite',
+          icon: '🕊️',
+          title: 'Nói năng nhẹ nhàng, không quát tháo',
+          story: 'Hôm nay trời mưa nên kế hoạch đi công viên phải hoãn lại. Bé Sóc hơi buồn, suýt nữa thì hét to lên vì hụt hẫng. Nhưng nhớ lời cô giáo dạy, Sóc hít thở sâu 3 cái rồi nói nhẹ nhàng với mẹ: "Mẹ ơi, con hơi buồn vì trời mưa, vậy hôm nay mình cùng xếp hình ở nhà được không ạ?". Mẹ ôm Sóc vào lòng và khen con biết diễn đạt cảm xúc thật văn minh.',
+          remember: [
+            'Dùng giọng nói ấm áp, nhẹ nhàng ngay cả khi con đang buồn hay chưa vừa ý.',
+            'Không nói tục, không gắt gỏng, không hét to hay dậm chân ăn vạ.',
+            'Khi tức giận, hãy hít thở sâu đếm 1–2–3 rồi mới bình tĩnh nói ra mong muốn.'
+          ],
+          quiz: [
+            {
+              question: 'Em nhỏ vô tình làm đổ tòa tháp xếp hình con mất công xây. Con đang rất bực mình, con nên làm gì?',
+              options: [
+                'Quát thật to làm em khóc òa lên.',
+                'Hít thở sâu cho bớt giận, rồi nhẹ nhàng bảo em: "Em cẩn thận nhé, anh/chị đang xây nhà đấy".',
+                'Ném tung các mảnh ghép ra khắp phòng.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Quá giỏi! Biết kiềm chế cơn giận và nói nhẹ nhàng là siêu năng lực của người văn minh đấy!',
+              feedbackWrong: 'Quát tháo hay ném đồ sẽ làm em sợ và khiến mọi chuyện tệ hơn. Con thử chọn cách bình tĩnh hơn nhé!'
+            },
+            {
+              question: 'Khi muốn nhờ bạn đưa giúp quyển vở ở xa tầm tay, câu nói nào nghe dễ thương nhất?',
+              options: [
+                '"Đưa vở đây nhanh lên!"',
+                '"Này, lấy hộ cái vở coi!"',
+                '"Bạn ơi, cho mình nhờ đưa giúp quyển vở kia với nhé! Cảm ơn bạn!"'
+              ],
+              correctIndex: 2,
+              feedbackCorrect: 'Chuẩn luôn! Lời nói nhẹ nhàng có thêm chữ "nhờ" và "cảm ơn" ai nghe cũng thích.',
+              feedbackWrong: 'Nói trống không hoặc ra lệnh sẽ khiến bạn cảm thấy không vui. Con chọn câu nói dễ thương hơn nhé!'
+            }
+          ]
+        },
+        {
+          id: 7,
+          category: 'polite',
+          icon: '✏️',
+          title: 'Hỏi phép trước khi mượn đồ',
+          story: 'Giờ Mỹ thuật, Hà quên mang bút màu xanh lá. Nhìn sang bàn bạn Chi có hộp bút màu rất đẹp, Hà không tự ý thò tay lấy mà quay sang hỏi nhỏ: "Chi ơi, mình quên màu xanh lá, cho mình mượn một lát được không?". Chi vui vẻ đồng ý ngay. Vẽ xong, Hà cẩn thận đậy nắp bút rồi trả lại bạn và nói lời cảm ơn.',
+          remember: [
+            'Tuyệt đối không tự ý lấy đồ của bạn bè, anh chị hay bố mẹ khi chưa được phép.',
+            'Hỏi mượn lịch sự, dùng cẩn thận giữ gìn đồ của bạn như đồ của mình.',
+            'Dùng xong phải trả lại đúng lúc, đúng chỗ và nói lời cảm ơn.'
+          ],
+          quiz: [
+            {
+              question: 'Con thấy trên bàn bạn có quyển truyện tranh rất hay nhưng bạn đang đi ra ngoài. Con nên làm gì?',
+              options: [
+                'Cứ lấy đọc trước, lát bạn về trả sau cũng được.',
+                'Đợi bạn quay lại rồi hỏi xin phép bạn cho mình mượn đọc.',
+                'Cất vào cặp mang về nhà đọc cho thoải mái.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Đúng rồi! Chờ hỏi ý kiến chủ nhân của món đồ thể hiện con là người trung thực và tôn trọng bạn.',
+              feedbackWrong: 'Tự ý lấy đồ khi bạn vắng mặt có thể khiến bạn hiểu lầm và lo lắng mất đồ. Con chọn lại nhé!'
+            },
+            {
+              question: 'Nếu con hỏi mượn đồ chơi của bạn nhưng bạn nói chưa muốn cho mượn lúc này, con nên phản ứng ra sao?',
+              options: [
+                'Giật lấy đồ chơi từ tay bạn.',
+                'Tôn trọng bạn, mỉm cười bảo: "Không sao đâu, khi nào bạn chơi xong cho mình xem nhé!".',
+                'Giận dỗi và không chơi với bạn nữa.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Tuyệt vời! Tôn trọng quyết định của người khác là đức tính vô cùng văn minh.',
+              feedbackWrong: 'Mỗi người đều có quyền quyết định với đồ dùng của mình. Con hãy chọn cách cư xử vui vẻ, tôn trọng bạn nhé!'
+            }
+          ]
+        },
+        {
+          id: 8,
+          category: 'polite',
+          icon: '🙏',
+          title: 'Đưa và nhận đồ bằng hai tay',
+          story: 'Cuối tuần, cô Lan hàng xóm sang nhà chơi và tặng bé Vy một túi cam ngọt. Vy vội bước tới, đưa cả hai tay đón lấy túi cam, hơi cúi đầu lễ phép nói: "Cháu xin cô ạ, cháu cảm ơn cô nhiều ạ!". Khi rót nước mời khách, Vy cũng bưng cốc nước bằng hai tay thật cẩn thận. Cô Lan tấm tắc khen bé Vy thật ngoan và có giáo dục.',
+          remember: [
+            'Khi nhận quà, sách vở hay bất cứ thứ gì từ người lớn, luôn đón bằng cả hai tay.',
+            'Khi đưa đồ cho ông bà, bố mẹ, thầy cô, cũng trao bằng hai tay và nói "Con/Em gửi ạ".',
+            'Ánh mắt tươi cười, tư thế ngay ngắn khi trao nhận đồ.'
+          ],
+          quiz: [
+            {
+              question: 'Cô giáo gọi con lên bàn giáo viên để nhận lại bài kiểm tra điểm 10. Con nên nhận bài như thế nào?',
+              options: [
+                'Cầm một tay rồi chạy nhanh về chỗ.',
+                'Đứng ngay ngắn, đưa cả hai tay nhận bài và nói: "Em cảm ơn cô ạ!".',
+                'Chỉ tay vào bàn bảo cô đặt xuống.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Hoan hô! Vừa học giỏi điểm 10 lại vừa lễ phép như thế thì thật đáng tự hào.',
+              feedbackWrong: 'Nhận đồ từ thầy cô bằng một tay trông chưa được lễ phép đâu con ạ. Con chọn lại nhé!'
+            },
+            {
+              question: 'Ông nội nhờ con lấy giúp chiếc kính lão trên bàn. Con mang tới đưa ông thế nào cho đẹp?',
+              options: [
+                'Cầm gọng kính bằng hai tay, nhẹ nhàng đưa ông và nói: "Cháu gửi kính cho ông ạ!".',
+                'Đặt mạnh kính lên đùi ông rồi chạy đi chơi.',
+                'Cầm một tay vung vẩy đi tới đưa ông.'
+              ],
+              correctIndex: 0,
+              feedbackCorrect: 'Đúng rồi! Đưa bằng hai tay vừa an toàn không làm rơi kính, vừa thể hiện lòng kính trọng ông.',
+              feedbackWrong: 'Kính rất dễ vỡ và ông là người lớn tuổi cần được kính trọng. Con chọn cách đưa thật cẩn thận nhé!'
+            }
+          ]
+        },
+
+        // ==================== NHÓM 2: SỐNG CÓ TRÁCH NHIỆM (9 - 16) ====================
+        {
+          id: 9,
+          category: 'responsible',
+          icon: '🛏️',
+          title: 'Tự gấp chăn gối mỗi sáng',
+          story: 'Chuông đồng hồ reo "reng reng" lúc 6 giờ 30 sáng. Bé Khoa lớp 2B bật dậy ngay không nằm nướng. Việc đầu tiên Khoa làm là trải thẳng chăn ra, gấp đôi lại gọn gàng thành hình vuông rồi xếp gối ngay ngắn lên đầu giường. Chiếc giường sạch đẹp chỉ trong 2 phút khiến Khoa cảm thấy ngày mới thật sảng khoái và tự hào vì mình đã lớn.',
+          remember: [
+            'Ngủ dậy đúng giờ khi đồng hồ reo hoặc bố mẹ gọi lần đầu.',
+            'Tự gấp chăn gọn gàng và đặt gối ngay ngắn trước khi ra khỏi phòng.',
+            'Việc nhỏ mỗi sáng giúp con rèn tính tự lập và gọn gàng cả ngày.'
+          ],
+          quiz: [
+            {
+              question: 'Sáng ngủ dậy, con thấy chăn màn đang xộc xệch trên giường. Con nên làm gì?',
+              options: [
+                'Để nguyên đó để lát mẹ vào gấp giúp mình.',
+                'Dành 2 phút tự gấp chăn vuông vắn và xếp gối gọn gàng.',
+                'Đá chăn xuống cuối giường cho khuất mắt.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Xuất sắc! Học sinh lớp 2 hoàn toàn có thể tự gấp chăn mỗi sáng để giúp bố mẹ đỡ vất vả.',
+              feedbackWrong: 'Mình đã lớn lên lớp 2 rồi, không nên ỷ lại vào mẹ những việc nhỏ như gấp chăn. Con chọn lại nhé!'
+            },
+            {
+              question: 'Buổi sáng trời hơi lạnh nên con muốn nằm thêm trên giường, nhưng sắp muộn giờ học rồi. Con nên làm gì?',
+              options: [
+                'Trùm chăn kín đầu ngủ tiếp mặc kệ bố mẹ gọi.',
+                'Đếm 1-2-3, hít sâu rồi bật dậy ngay, đánh răng rửa mặt để kịp giờ học.',
+                'Khóc nhè xin nghỉ học.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Dũng cảm lắm! Chiến thắng cơn buồn ngủ buổi sáng là chiến thắng đầu tiên của một bạn nhỏ có trách nhiệm.',
+              feedbackWrong: 'Ngủ nướng sẽ làm con đi học muộn và vội vàng cả buổi sáng. Con chọn lại cách thật mạnh mẽ nhé!'
+            }
+          ]
+        },
+        {
+          id: 10,
+          category: 'responsible',
+          icon: '🎒',
+          title: 'Tự soạn sách vở từ tối hôm trước',
+          story: 'Sau khi làm xong bài tập tối, bé Linh mở thời khóa biểu ngày thứ Tư treo trên góc học tập. Linh kiểm tra từng môn: Toán, Tiếng Việt, Tự nhiên và Xã hội, rồi xếp ngay ngắn sách vở và hộp bút vào cặp sách. Sáng hôm sau, Linh ung dung đi học mà không bao giờ bị quên vở hay thiếu bút chì như hồi lớp 1 nữa.',
+          remember: [
+            'Xem kỹ thời khóa biểu mỗi tối trước khi đi ngủ.',
+            'Tự tay xếp đủ sách giáo khoa, vở viết, bút chì, thước kẻ vào cặp.',
+            'Chuẩn bị sẵn quần áo đồng phục để sáng hôm sau thật chủ động.'
+          ],
+          quiz: [
+            {
+              question: 'Thời điểm tốt nhất để kiểm tra và soạn sách vở cho ngày học hôm sau là khi nào?',
+              options: [
+                'Buổi tối sau khi học bài xong, trước khi đi ngủ.',
+                'Sáng hôm sau sát giờ bố chở đi học mới vội vàng nhét vào cặp.',
+                'Nhờ bố mẹ soạn giúp hết tất cả.'
+              ],
+              correctIndex: 0,
+              feedbackCorrect: 'Chuẩn xác! Soạn sách từ tối hôm trước giúp con không bị quên đồ và buổi sáng thật thảnh thơi.',
+              feedbackWrong: 'Sáng mới soạn rất dễ cuống và bỏ quên sách vở, còn nhờ bố mẹ soạn thì con sẽ không nhớ mình mang gì. Chọn lại nhé!'
+            },
+            {
+              question: 'Trước khi cất hộp bút vào cặp, con nên kiểm tra điều gì?',
+              options: [
+                'Không cần kiểm tra, cứ ném vào cặp là xong.',
+                'Kiểm tra xem đã đủ bút mực/bút chì, tẩy, thước kẻ và gọt bút chì sẵn chưa.',
+                'Cho thêm thật nhiều đồ chơi vào hộp bút.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Tuyệt vời! Chuẩn bị đầy đủ dụng cụ học tập giúp con luôn tự tin trong giờ học.',
+              feedbackWrong: 'Nếu không kiểm tra bút và thước, đến lớp cần dùng lại thiếu sẽ rất bất tiện. Con chọn lại nhé!'
+            }
+          ]
+        },
+        {
+          id: 11,
+          category: 'responsible',
+          icon: '👟',
+          title: 'Cất gọn đồ chơi và giày dép đúng chỗ',
+          story: 'Đi học về, Nam cởi đôi giày thể thao rồi đặt ngay ngắn lên kệ giày, mũi giày quay đều thẳng hàng. Chơi xong bộ xếp hình Lego ở phòng khách, Nam thu dọn từng mảnh nhỏ bỏ vào hộp nhựa đậy nắp cất vào ngăn tủ. Nhờ vậy, nhà Nam lúc nào cũng ngăn nắp, không bao giờ bị giẫm phải đồ chơi đau chân hay mất thời gian đi tìm giày.',
+          remember: [
+            'Đi về nhà, cởi giày dép và xếp ngay ngắn lên giá để giày.',
+            'Cặp sách, mũ nón treo hoặc đặt đúng góc quy định.',
+            'Chơi xong trò nào, tự cất gọn đồ chơi trò đó rồi mới chuyển sang việc khác.'
+          ],
+          quiz: [
+            {
+              question: 'Đi học về rất khát nước và muốn vào uống nước ngay, con nên làm gì với đôi giày của mình?',
+              options: [
+                'Đá văng hai chiếc giày sang hai bên cửa rồi chạy vào nhà.',
+                'Cởi giày, xếp ngay ngắn lên kệ chỉ mất 5 giây rồi đi rửa tay uống nước.',
+                'Đi nguyên giày bẩn vào trong nhà.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Giỏi lắm! Chỉ mất 5 giây mà cửa nhà luôn gọn gàng, sạch sẽ.',
+              feedbackWrong: 'Để giày bừa bãi dễ làm mọi người vấp ngã và trông rất lộn xộn. Con chọn lại nhé!'
+            },
+            {
+              question: 'Con đang chơi xếp hình trên sàn thì mẹ gọi ra ăn cơm. Con nên làm thế nào?',
+              options: [
+                'Nhanh tay gom đồ chơi cất gọn vào hộp rồi đi rửa tay ăn cơm.',
+                'Bỏ nguyên đống đồ chơi trên sàn chạy ra bàn ăn.',
+                'Bảo em nhỏ ở lại dọn hộ mình.'
+              ],
+              correctIndex: 0,
+              feedbackCorrect: 'Hoan hô! Đồ chơi mình lấy ra thì mình tự cất vào mới là bạn nhỏ có trách nhiệm.',
+              feedbackWrong: 'Để đồ chơi vương vãi trên sàn dễ khiến người nhà giẫm phải bị đau đấy. Con chọn lại nhé!'
+            }
+          ]
+        },
+        {
+          id: 12,
+          category: 'responsible',
+          icon: '📖',
+          title: 'Hoàn thành bài tập trước khi vui chơi',
+          story: 'Chiều đi học về, bộ phim hoạt hình siêu nhân đang chiếu rất hay. Bé Tùng rất muốn xem ngay, nhưng Tùng nhớ mình còn 2 bài Toán và 1 trang tập viết. Tùng tự nhủ: "Làm xong bài trước, lát nữa xem hoạt hình sẽ thấy vui và yên tâm hơn!". Thế là Tùng ngồi vào bàn học nghiêm túc 30 phút, viết chữ thật nắn nót rồi mới vui vẻ ra chơi cùng bố mẹ.',
+          remember: [
+            'Ưu tiên hoàn thành bài tập về nhà trước khi xem tivi, chơi game hay đi chơi.',
+            'Khi ngồi học, giữ lưng thẳng, ánh sáng đủ và tập trung không làm việc riêng.',
+            'Làm bài cẩn thận, viết sạch đẹp, không làm qua loa cho xong chuyện.'
+          ],
+          quiz: [
+            {
+              question: 'Buổi chiều về nhà, bạn hàng xóm rủ đi đá bóng ngay nhưng con chưa làm bài tập cô dặn. Con nên làm gì?',
+              options: [
+                'Đi đá bóng trước, tối muộn buồn ngủ rồi làm sau.',
+                'Hẹn bạn chờ 20 phút để mình hoàn thành xong bài tập rồi ra chơi thật thoải mái.',
+                'Đi chơi cả buổi rồi sáng mai đến lớp mượn vở bạn chép.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Quá xuất sắc! Làm xong việc chính rồi mới vui chơi là bí quyết của những người thành công đấy.',
+              feedbackWrong: 'Để tối muộn mới làm sẽ rất mệt và dễ làm sai, còn chép bài bạn là không trung thực. Con chọn lại nhé!'
+            },
+            {
+              question: 'Trong lúc đang làm bài tập, gặp một câu hỏi hơi khó chưa nghĩ ra ngay, con nên làm gì?',
+              options: [
+                'Gấp vở lại bỏ luôn không làm nữa.',
+                'Đọc kỹ lại đề bài một lần nữa, suy nghĩ thử, nếu vẫn khó thì lễ phép hỏi bố mẹ gợi ý.',
+                'Khóc òa lên và vò nhàu trang vở.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Rất kiên trì! Đọc kỹ đề và hỏi gợi ý giúp não con ngày càng thông minh hơn.',
+              feedbackWrong: 'Gặp bài khó là cơ hội để mình học thêm điều mới, đừng vội bỏ cuộc nhé! Con chọn lại câu trả lời đúng nào.'
+            }
+          ]
+        },
+        {
+          id: 13,
+          category: 'responsible',
+          icon: '🦁',
+          title: 'Dũng cảm nhận lỗi khi làm sai',
+          story: 'Chiều nay chơi bóng nhựa trong phòng khách, bé Hải vô tình sút trúng làm vỡ chậu hoa nhỏ của mẹ. Lúc đầu Hải rất sợ bị mắng, định giấu mảnh vỡ đi. Nhưng nghĩ lại, Hải thấy nói dối còn sai hơn nữa. Hải dũng cảm chạy tới thưa: "Mẹ ơi, con xin lỗi mẹ, con đá bóng trong nhà nên làm vỡ chậu hoa rồi ạ!". Mẹ không mắng mà ôm Hải, khen con dũng cảm nhận lỗi và cùng con dọn mảnh vỡ an toàn.',
+          remember: [
+            'Ai cũng có lúc mắc lỗi, nhưng dũng cảm nhận lỗi mới là người anh hùng thật sự.',
+            'Tuyệt đối không nói dối, giấu giếm hay đổ lỗi cho em nhỏ, bạn bè.',
+            'Sau khi nhận lỗi, nhớ rút kinh nghiệm để lần sau không lặp lại lỗi đó nữa.'
+          ],
+          quiz: [
+            {
+              question: 'Con vô tình làm rách một trang quyển sách mượn của thư viện trường. Con nên xử lý ra sao?',
+              options: [
+                'Trả lặng lẽ vào giá sách để cô thư viện không biết ai làm.',
+                'Nhờ bố mẹ dùng băng keo dán cẩn thận lại và thành thật xin lỗi cô thư viện.',
+                'Nói dối là sách đã bị rách sẵn từ trước.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Con thật trung thực và dũng cảm! Cô thư viện chắc chắn sẽ khen ngợi sự thật thà của con.',
+              feedbackWrong: 'Giấu giếm hay nói dối sẽ làm con áy náy trong lòng và mất lòng tin của mọi người. Con chọn lại nhé!'
+            },
+            {
+              question: 'Con làm vỡ cốc nước khi chỉ có con và bé mèo ở trong bếp. Khi bố hỏi ai làm vỡ, con nên nói gì?',
+              options: [
+                'Nói dối là tại bé mèo nhảy lên làm rơi.',
+                'Thành thật nhận: "Con lỡ tay làm rơi ạ, con xin lỗi bố!" và tránh xa mảnh thủy tinh cho an toàn.',
+                'Lắc đầu bảo con không biết.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Hoan hô trái tim dũng cảm! Bố sẽ rất tự hào vì con không bao giờ đổ oan cho bé mèo.',
+              feedbackWrong: 'Đổ oan cho bé mèo hay giấu giếm đều là chưa trung thực. Con hãy chọn cách dũng cảm nhận lỗi nhé!'
+            }
+          ]
+        },
+        {
+          id: 14,
+          category: 'responsible',
+          icon: '🤝',
+          title: 'Giữ lời hứa của bé',
+          story: 'Hôm qua bé Thỏ hứa với bạn Gấu rằng sáng nay sẽ mang quyển truyện Doraemon cho bạn mượn đọc giờ ra chơi. Sáng ra, Thỏ định để ở nhà sợ nặng cặp, nhưng nhớ tới lời đã hứa với bạn, Thỏ liền cẩn thận bỏ truyện vào cặp mang đi. Khi thấy Thỏ đưa truyện, Gấu reo lên vui sướng: "Cảm ơn Thỏ! Cậu luôn giữ lời hứa!".',
+          remember: [
+            'Đã hứa điều gì với bố mẹ, thầy cô hay bạn bè thì cố gắng thực hiện đúng.',
+            'Suy nghĩ kỹ xem mình có làm được không rồi hãy hứa.',
+            'Nếu có lý do bất khả kháng không thực hiện được, hãy báo trước và xin lỗi chân thành.'
+          ],
+          quiz: [
+            {
+              question: 'Con đã hứa với mẹ là xem hoạt hình đúng 20 phút rồi tắt tivi đi tắm. Hết 20 phút nhưng phim đang đoạn hay, con nên làm gì?',
+              options: [
+                'Tự giác tắt tivi đúng hẹn để giữ lời hứa với mẹ, hôm sau xem tiếp.',
+                'Năn nỉ khóc lóc đòi xem thêm hết cả tập phim.',
+                'Giả vờ không nghe thấy mẹ nhắc.'
+              ],
+              correctIndex: 0,
+              feedbackCorrect: 'Đỉnh quá! Giữ đúng lời hứa khiến bố mẹ cực kỳ tin tưởng và tôn trọng con.',
+              feedbackWrong: 'Nếu không giữ lời hứa lần này, lần sau bố mẹ sẽ khó tin tưởng khi cho con xem tivi đấy. Con chọn lại nhé!'
+            },
+            {
+              question: 'Con hẹn chiều Chủ nhật sang nhà bạn chơi cờ, nhưng bất ngờ gia đình con có việc phải về quê thăm bà. Con nên làm gì?',
+              options: [
+                'Cứ đi về quê, kệ bạn ngồi chờ ở nhà.',
+                'Nhờ bố mẹ gọi điện báo trước và xin lỗi bạn, hẹn bạn sang tuần sau.',
+                'Lúc nào gặp lại trên lớp rồi mới nói.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Rất lịch sự và có trách nhiệm! Báo trước giúp bạn không phải mất công chờ đợi.',
+              feedbackWrong: 'Để bạn ngồi chờ mà không báo trước sẽ khiến bạn rất buồn đấy. Con chọn lại cách chu đáo hơn nhé!'
+            }
+          ]
+        },
+        {
+          id: 15,
+          category: 'responsible',
+          icon: '📓',
+          title: 'Giữ gìn sách vở và đồ dùng học tập',
+          story: 'Đã gần hết học kỳ mà bộ sách vở của bé Mai vẫn phẳng phiu, sạch sẽ như mới. Bí quyết của Mai là luôn bọc bìa sách cẩn thận, không vẽ bậy lên sách giáo khoa và dùng xong bút màu là đậy nắp ngay kẻo khô mực. Mai hiểu rằng sách vở là người bạn quý giúp mình học giỏi mỗi ngày.',
+          remember: [
+            'Không viết bậy, xé trang hay gấp quăn mép sách vở.',
+            'Bọc bìa, dán nhãn tên rõ ràng để không bị lẫn đồ với bạn.',
+            'Dùng xong bút nhớ đậy nắp, cất gọn vào hộp bút để không bị rơi mất.'
+          ],
+          quiz: [
+            {
+              question: 'Khi đang đọc sách giáo khoa mà muốn đánh dấu trang đang đọc dở để lát đọc tiếp, con nên làm thế nào?',
+              options: [
+                'Gấp gập mép trang giấy thật mạnh cho dễ nhớ.',
+                'Đặt một chiếc kẹp sách (bookmark) hoặc tờ giấy nhỏ vào giữa trang.',
+                'Úp sấp quyển sách xuống bàn cho bung gáy.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Tuyệt vời! Dùng kẹp sách giúp trang sách luôn phẳng phiu và bền đẹp.',
+              feedbackWrong: 'Gấp mép hay úp sấp sách sẽ làm quăn giấy và nhanh bung gáy sách đấy. Con chọn lại nhé!'
+            },
+            {
+              question: 'Cuối giờ học trên lớp, con thấy chiếc bút chì của mình rơi dưới gầm bàn. Con nên làm gì?',
+              options: [
+                'Kệ nó, về nhà bảo mẹ mua cái mới.',
+                'Cúi xuống nhặt ngay chiếc bút bỏ vào hộp bút mang về.',
+                'Đá chiếc bút sang bàn bạn khác.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Đúng rồi! Biết trân trọng và giữ gìn từng chiếc bút là biểu hiện của em bé tiết kiệm và có trách nhiệm.',
+              feedbackWrong: 'Bố mẹ phải làm việc vất vả mới mua được đồ dùng học tập cho con, mình cần giữ gìn không để mất nhé! Chọn lại nào.'
+            }
+          ]
+        },
+        {
+          id: 16,
+          category: 'responsible',
+          icon: '🪥',
+          title: 'Tự chăm sóc vệ sinh cá nhân sạch sẽ',
+          story: 'Bé Ken lớp 2 luôn được cô giáo khen là bạn nhỏ sạch sẽ và thơm tho nhất lớp. Mỗi ngày Ken tự đánh răng đủ 2 lần sáng và tối, rửa tay bằng xà phòng trước khi ăn cơm và sau khi đi vệ sinh. Quần áo bẩn đi học về Ken tự bỏ vào giỏ giặt chứ không vứt lung tung. Nhờ thế mà Ken rất ít khi bị ốm vặt hay sâu răng.',
+          remember: [
+            'Đánh răng sạch sẽ mỗi sáng thức dậy và mỗi tối trước khi đi ngủ.',
+            'Rửa tay bằng xà phòng trước khi ăn, sau khi đi vệ sinh và khi đi chơi về.',
+            'Tắm gội sạch sẽ, cắt móng tay gọn gàng và bỏ quần áo bẩn vào giỏ.'
+          ],
+          quiz: [
+            {
+              question: 'Đi đá bóng ngoài sân về, tay con dính bụi bẩn mà trên bàn có đĩa táo mẹ vừa gọt rất ngon. Con cần làm gì trước?',
+              options: [
+                'Chùi tay vào quần rồi bốc táo ăn ngay.',
+                'Đi rửa tay thật sạch với xà phòng và nước rồi mới ăn táo.',
+                'Cầm miếng táo bằng đầu ngón tay cho đỡ bẩn.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Chính xác! Rửa tay với xà phòng tiêu diệt vi khuẩn giúp bụng con luôn khỏe mạnh.',
+              feedbackWrong: 'Vi khuẩn rất nhỏ mắt thường không thấy được, chùi tay vào quần không làm sạch đâu con ạ. Chọn lại nhé!'
+            },
+            {
+              question: 'Buổi tối con ăn kẹo xong và thấy hơi buồn ngủ, con định không đánh răng mà đi ngủ luôn. Điều đó có nên không?',
+              options: [
+                'Không nên! Con cần đánh răng thật sạch rồi mới đi ngủ để bảo vệ hàm răng chắc khỏe.',
+                'Không sao đâu, sáng mai đánh bù cũng được.',
+                'Chỉ cần súc miệng qua bằng nước lọc là đủ.'
+              ],
+              correctIndex: 0,
+              feedbackCorrect: 'Giỏi lắm! Đánh răng buổi tối ngăn ngừa sâu răng giúp con có nụ cười thật xinh.',
+              feedbackWrong: 'Đường từ kẹo bám trên răng qua đêm sẽ làm vi khuẩn tấn công gây sâu răng đấy. Con chọn lại nhé!'
+            }
+          ]
+        },
+
+        // ==================== NHÓM 3: VĂN MINH NƠI CÔNG CỘNG (17 - 23) ====================
+        {
+          id: 17,
+          category: 'public',
+          icon: '🚶',
+          title: 'Xếp hàng ngay ngắn, không chen lấn',
+          story: 'Chủ nhật, bố đưa bé Nhím đi mua kem ở công viên. Quầy kem khá đông người đứng chờ. Nhím không chạy lên chen phía trước mà ngoan ngoãn đứng xếp hàng phía sau một bạn nhỏ khác. Đứng chờ chỉ vài phút đã tới lượt mình, cô bán kem mỉm cười khen Nhím thật lịch sự và tặng thêm cho Nhím một chiếc bánh ốc quế giòn tan.',
+          remember: [
+            'Đến sau luôn đứng xếp hàng phía sau, không chen ngang hay xô đẩy.',
+            'Giữ khoảng cách vừa phải với người đứng trước khi xếp hàng.',
+            'Biết nhường lượt cho ông bà lớn tuổi, phụ nữ mang thai hoặc người khuyết tật.'
+          ],
+          quiz: [
+            {
+              question: 'Giờ ra chơi, ở căng-tin trường có nhiều bạn đang xếp hàng mua sữa. Con thấy bạn thân của mình đang đứng gần đầu hàng. Con nên làm gì?',
+              options: [
+                'Chạy lên chen đứng cạnh bạn thân cho nhanh tới lượt.',
+                'Đứng xếp hàng ngay ngắn ở cuối hàng theo đúng thứ tự.',
+                'Đẩy nhẹ các bạn khác để len lên trước.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Tuyệt vời! Tuân thủ xếp hàng theo thứ tự là nét đẹp văn minh ở mọi nơi.',
+              feedbackWrong: 'Chen ngang lên trước sẽ không công bằng với các bạn đã đứng chờ từ trước. Con chọn lại nhé!'
+            },
+            {
+              question: 'Khi tan học, cả lớp cùng đi ra cửa lớp để xuống sân. Cách di chuyển nào là an toàn và văn minh nhất?',
+              options: [
+                'Chạy ùa ra cùng lúc, chen lấn xem ai ra trước.',
+                'Đi thành hàng ngay ngắn, lần lượt từng bạn bước ra nhẹ nhàng.',
+                'Đứng chặn ngay giữa cửa nói chuyện.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Chuẩn luôn! Đi hàng lối vừa nhanh lại an toàn, không ai bị vấp ngã.',
+              feedbackWrong: 'Chen lấn ở cửa hay cầu thang rất dễ gây ngã đau cho mình và các bạn. Con chọn lại nhé!'
+            }
+          ]
+        },
+        {
+          id: 18,
+          category: 'public',
+          icon: '🗑️',
+          title: 'Bỏ rác đúng nơi quy định',
+          story: 'Đi dã ngoại cùng lớp ở thảo cầm viên, bé Cún ăn xong chiếc bánh mì ngọt. Cầm vỏ nilon trên tay, Cún nhìn quanh chưa thấy thùng rác ngay gần đó. Thay vì vứt đại xuống bãi cỏ xanh, Cún cất tạm vỏ bánh vào ngăn ngoài ba lô, đi thêm một đoạn thấy thùng rác hình chú chim cánh cụt liền bỏ ngay vào đúng nơi quy định.',
+          remember: [
+            'Luôn bỏ rác vào thùng rác, tuyệt đối không xả rác xuống đường, sân trường hay bãi cỏ.',
+            'Nếu chưa thấy thùng rác gần đó, hãy cầm trên tay hoặc cất tạm vào túi nhỏ chờ gặp thùng rác.',
+            'Học cách phân loại rác tái chế (chai nhựa, giấy) và rác thải khác khi thấy thùng phân loại.'
+          ],
+          quiz: [
+            {
+              question: 'Con đang đi dạo trong công viên và uống hết hộp sữa, nhưng đi mãi chưa thấy thùng rác. Con nên làm gì với vỏ hộp sữa?',
+              options: [
+                'Ném vào bụi cây gần đó cho không ai nhìn thấy.',
+                'Cầm theo hoặc bỏ tạm vào túi, khi nào gặp thùng rác mới bỏ vào.',
+                'Đặt đại lên ghế đá rồi đi.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Hoan hô hiệp sĩ môi trường! Nhờ những bạn nhỏ như con mà công viên luôn xanh sạch đẹp.',
+              feedbackWrong: 'Vứt rác vào bụi cây hay để trên ghế đá sẽ làm bẩn cảnh quan và hại cây cối. Con chọn lại nhé!'
+            },
+            {
+              question: 'Ở sân trường, con thấy một mẩu giấy bọc kẹo bay ngay dưới chân mình dù không phải con vứt. Con có thể làm gì đẹp nhất?',
+              options: [
+                'Kệ nó vì không phải mình vứt.',
+                'Đá nó sang khu vực lớp khác.',
+                'Cúi xuống nhặt bỏ vào thùng rác gần đó rồi đi rửa tay sạch sẽ.'
+              ],
+              correctIndex: 2,
+              feedbackCorrect: 'Quá tuyệt vời! Chủ động giữ gìn môi trường chung là hành động cực kỳ văn minh.',
+              feedbackWrong: 'Sân trường sạch đẹp là của chung tất cả chúng mình. Một hành động nhỏ nhặt rác sẽ làm trường đẹp hơn rất nhiều. Chọn lại nhé!'
+            }
+          ]
+        },
+        {
+          id: 19,
+          category: 'public',
+          icon: '🤫',
+          title: 'Giữ trật tự nơi công cộng và thư viện',
+          story: 'Chiều thứ Năm, lớp 2C được cô đưa lên thư viện đọc sách. Vừa bước qua cửa, thấy biển báo "Đi nhẹ, nói khẽ", bé Bơ lập tức rón rén bước chân, kéo ghế nhẹ nhàng không gây tiếng kẹt lớn. Khi muốn chỉ cho bạn xem bức tranh khủng long trong sách, Bơ chỉ nói thầm thật nhỏ để không làm phiền các anh chị lớp trên đang chăm chú đọc bài.',
+          remember: [
+            'Ở thư viện, bệnh viện, rạp chiếu phim, bảo tàng: luôn đi nhẹ, nói khẽ, không chạy nhảy.',
+            'Không mở điện thoại, video to tiếng ở quán ăn hay nơi đông người.',
+            'Tôn trọng sự yên tĩnh của mọi người xung quanh là cách sống có văn hóa.'
+          ],
+          quiz: [
+            {
+              question: 'Bố mẹ đưa con vào bệnh viện thăm bà bị ốm. Trong hành lang bệnh viện, con nên hành xử như thế nào?',
+              options: [
+                'Chạy đuổi bắt dọc hành lang cho đỡ chán.',
+                'Đi bộ nhẹ nhàng bên cạnh bố mẹ và nói chuyện thật nhỏ nhẹ.',
+                'Mở hoạt hình trên điện thoại thật to.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Đúng rồi! Người bệnh cần sự yên tĩnh để nghỉ ngơi mau khỏe. Con rất hiểu chuyện!',
+              feedbackWrong: 'Chạy nhảy hay gây ồn ở bệnh viện sẽ làm ảnh hưởng đến các bệnh nhân đang nghỉ ngơi. Con chọn lại nhé!'
+            },
+            {
+              question: 'Khi đang xem phim ở rạp chiếu phim cùng gia đình, con không nên làm hành động nào sau đây?',
+              options: [
+                'Ngồi yên lặng thưởng thức bộ phim.',
+                'Đạp chân vào lưng ghế của người ngồi phía trước và nói chuyện to.',
+                'Cầm rác bỏng ngô mang ra thùng rác sau khi hết phim.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Chính xác! Không đạp ghế và không nói to giúp mọi người xung quanh xem phim thật trọn vẹn.',
+              feedbackWrong: 'Hãy đọc kỹ câu hỏi nhé: Câu hỏi hỏi hành động con KHÔNG NÊN làm trong rạp chiếu phim đấy!'
+            }
+          ]
+        },
+        {
+          id: 20,
+          category: 'public',
+          icon: '🚿',
+          title: 'Giữ gìn vệ sinh nhà vệ sinh chung',
+          story: 'Ở trường học hay trung tâm thương mại, bé Hân luôn nhớ quy tắc 3 bước khi đi vệ sinh: Đi đúng chỗ, xả nước sạch sẽ sau khi dùng, bỏ giấy vào đúng thùng rác và rửa tay sạch bằng xà phòng rồi khóa vòi nước cẩn thận. Hân nghĩ rằng mình giữ sạch cho người dùng sau cũng giống như mình thích vào một nơi sạch sẽ vậy.',
+          remember: [
+            'Luôn gõ cửa nhẹ trước khi mở cửa buồng vệ sinh chung.',
+            'Xả nước sạch sau khi sử dụng, bỏ giấy vào thùng rác (không vứt đồ gây tắc).',
+            'Rửa tay sạch bằng xà phòng, lau khô tay và nhớ khóa vòi nước chặt.'
+          ],
+          quiz: [
+            {
+              question: 'Sau khi đi vệ sinh ở trường xong, việc làm nào là đầy đủ và văn minh nhất?',
+              options: [
+                'Chạy ngay ra sân chơi cho kịp giờ.',
+                'Xả nước sạch, rửa tay với xà phòng, khóa chặt vòi nước rồi mới ra ngoài.',
+                'Chỉ rửa tay qua nước lạnh rồi vẩy nước tung tóe ra sàn.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Hoan hô! Con giữ vệ sinh chung quá chuẩn, sạch cho mình và sạch cho tất cả các bạn.',
+              feedbackWrong: 'Quên xả nước, không rửa tay xà phòng hay vẩy nước ra sàn đều làm nhà vệ sinh bẩn và trơn trượt. Con chọn lại nhé!'
+            },
+            {
+              question: 'Khi con rửa tay ở bồn rửa mặt công cộng, nếu thấy vòi nước đang chảy mạnh quá bắn tung tóe, con nên làm gì?',
+              options: [
+                'Mở nhỏ vòi nước lại vừa đủ dùng, rửa xong khóa thật chặt.',
+                'Cứ để nước chảy to bắn ướt hết gương và sàn nhà.',
+                'Nghịch vẩy nước vào các bạn bên cạnh.'
+              ],
+              correctIndex: 0,
+              feedbackCorrect: 'Tuyệt vời! Vừa tiết kiệm nước lại giữ cho khu vực rửa tay luôn khô ráo, sạch sẽ.',
+              feedbackWrong: 'Để nước bắn ướt sàn sẽ khiến người đi sau rất dễ bị trượt ngã đấy. Con chọn lại nhé!'
+            }
+          ]
+        },
+        {
+          id: 21,
+          category: 'public',
+          icon: '🚦',
+          title: 'Qua đường và tham gia giao thông an toàn',
+          story: 'Mỗi sáng bố chở bé Đạt đi học bằng xe máy, Đạt luôn tự giác đội mũ bảo hiểm vừa vặn và cài quai chắc chắn trước khi lên xe. Khi đi bộ qua đường cùng mẹ, Đạt đi đúng vạch kẻ trắng dành cho người đi bộ, đợi đèn tín hiệu người đi bộ chuyển xanh, nắm chặt tay mẹ và quan sát hai bên đường thật cẩn thận.',
+          remember: [
+            'Ngồi xe máy luôn đội mũ bảo hiểm cài quai chắc chắn; ngồi ô tô luôn thắt dây an toàn.',
+            'Đi bộ trên vỉa hè, chỉ qua đường ở vạch kẻ trắng khi đèn xanh và có người lớn nắm tay.',
+            'Không đùa nghịch, chạy băng ngang qua đường hay thò đầu, tay ra ngoài cửa xe.'
+          ],
+          quiz: [
+            {
+              question: 'Mẹ chở con đi mua đồ ở đầu ngõ rất gần nhà bằng xe máy. Con có cần đội mũ bảo hiểm không?',
+              options: [
+                'Gần nhà nên không cần đội cho mát.',
+                'Có ạ! Dù đi gần hay đi xa, ngồi xe máy luôn phải đội mũ bảo hiểm cài quai chắc chắn.',
+                'Chỉ cần cầm mũ trên tay là được.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Đúng rồi! Chiếc mũ bảo hiểm là người bạn bảo vệ an toàn cho cái đầu thông minh của con.',
+              feedbackWrong: 'Tai nạn không báo trước gần hay xa, nên ngồi lên xe máy là phải đội mũ bảo hiểm cài quai ngay nhé! Chọn lại nào.'
+            },
+            {
+              question: 'Đang chơi đá bóng trên vỉa hè gần đường lớn, quả bóng lăn ra giữa lòng đường. Con nên làm gì?',
+              options: [
+                'Chạy vụt ngay ra đường nhặt bóng kẻo xe cán.',
+                'Đứng yên trên vỉa hè, nhờ người lớn quan sát an toàn nhặt giúp, không tự ý chạy ra đường.',
+                'Gọi bạn chạy ra nhặt hộ mình.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Rất thông minh và an toàn! Tính mạng của mình quan trọng hơn quả bóng rất nhiều.',
+              feedbackWrong: 'Chạy vụt ra lòng đường cực kỳ nguy hiểm vì xe cộ không kịp phanh lại. Con chọn lại phương án an toàn nhất nhé!'
+            }
+          ]
+        },
+        {
+          id: 22,
+          category: 'public',
+          icon: '🌳',
+          title: 'Bảo vệ cây xanh và tài sản chung',
+          story: 'Ở sân trường có bồn hoa mười giờ nở rực rỡ đủ màu sắc. Giờ ra chơi, một bạn định ngắt bông hoa đỏ đẹp nhất mang về. Bé Trâm nhẹ nhàng ngăn lại: "Bạn ơi, đừng ngắt hoa nhé! Để hoa ở trên cành thì cả trường mình ai cũng được ngắm đẹp lâu hơn!". Ngoài ra, Trâm cũng không bao giờ vẽ bậy lên bàn học hay tường lớp.',
+          remember: [
+            'Không bẻ cành, ngắt hoa, giẫm lên thảm cỏ ở công viên và sân trường.',
+            'Giữ gìn bàn ghế lớp học, tường nhà, cầu trượt công viên sạch đẹp, không vẽ bậy.',
+            'Tài sản chung là để tất cả mọi người cùng sử dụng lâu dài.'
+          ],
+          quiz: [
+            {
+              question: 'Trong giờ học, thấy mặt bàn gỗ của lớp còn trống, con chợt muốn lấy bút vẽ hình siêu nhân lên mặt bàn. Con nên làm gì?',
+              options: [
+                'Vẽ luôn lên bàn vì lát nữa lấy khăn lau là sạch.',
+                'Không vẽ lên bàn học! Nếu thích vẽ, con hãy vẽ vào giấy nháp hoặc vở vẽ của mình.',
+                'Khắc tên mình lên bàn làm kỷ niệm.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Hoan hô! Giữ bàn học sạch đẹp là tôn trọng ngôi trường và cả các em lớp dưới học sau mình.',
+              feedbackWrong: 'Vẽ hay khắc lên bàn làm hỏng tài sản chung và khiến lớp học xấu đi rất nhiều. Con chọn lại nhé!'
+            },
+            {
+              question: 'Đi chơi ở vườn hoa công cộng thấy tấm biển "Không giẫm lên cỏ", nhưng bên trong bãi cỏ có góc chụp ảnh rất đẹp. Con nên làm gì?',
+              options: [
+                'Lén bước vào chụp nhanh một tấm rồi ra.',
+                'Tuân thủ biển báo, đứng ở lối đi bên ngoài để ngắm và chụp ảnh thôi.',
+                'Chạy vào giữa bãi cỏ nằm chơi.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Tuyệt vời! Tuân thủ quy định nơi công cộng chứng tỏ con là một công dân nhí vô cùng văn minh.',
+              feedbackWrong: 'Nếu ai cũng bước vào một chút thì bãi cỏ xanh sẽ bị chết và úa vàng mất. Con chọn lại nhé!'
+            }
+          ]
+        },
+        {
+          id: 23,
+          category: 'public',
+          icon: '🚌',
+          title: 'Lịch sự trên xe buýt và trong thang máy',
+          story: 'Hôm nay mẹ cho bé Bắp trải nghiệm đi xe buýt tới nhà sách. Lên xe, Bắp ngồi ngay ngắn không gác chân lên ghế. Tới trạm tiếp theo, thấy một bà cụ chống gậy bước lên mà hết chỗ ngồi, Bắp liền đứng dậy lễ phép nói: "Cháu mời bà ngồi chỗ này ạ!". Bà cụ cảm động khen Bắp, còn cả xe ai cũng nhìn Bắp với ánh mắt yêu mến.',
+          remember: [
+            'Đi thang máy hoặc xe buýt: nhường người bên trong ra hết rồi mình mới bước vào.',
+            'Nhường ghế cho ông bà già yếu, phụ nữ mang thai, em nhỏ trên phương tiện công cộng.',
+            'Không bấm nghịch các nút thang máy, không tựa vào cửa thang máy để đảm bảo an toàn.'
+          ],
+          quiz: [
+            {
+              question: 'Khi cửa thang máy vừa mở ra và có mấy cô chú đang chuẩn bị bước ra ngoài, con nên làm gì?',
+              options: [
+                'Lách nhanh vào trong trước để giữ chỗ.',
+                'Đứng gọn sang một bên nhường người bên trong bước ra hết rồi mình mới bước vào.',
+                'Đứng chắn ngay chính giữa cửa thang máy.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Quá chuẩn! "Ra trước, vào sau" là quy tắc vàng văn minh khi đi thang máy và tàu xe.',
+              feedbackWrong: 'Chen vào khi người bên trong chưa ra hết sẽ gây va chạm và tắc cửa đấy con ạ. Chọn lại nhé!'
+            },
+            {
+              question: 'Đứng trong thang máy chung cư, con thấy bảng nút bấm sáng đèn rất thích mắt. Con nên làm gì?',
+              options: [
+                'Bấm thử hết tất cả các số tầng cho đèn sáng đẹp.',
+                'Chỉ bấm đúng số tầng nhà mình muốn đến, không nghịch nút báo động hay các tầng khác.',
+                'Bấm liên tục vào nút mở cửa.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Chính xác! Bấm đúng tầng giúp mọi người di chuyển nhanh chóng và giữ thang máy hoạt động bền bỉ.',
+              feedbackWrong: 'Bấm lung tung các tầng sẽ làm mất thời gian của mọi người và có thể làm hỏng thang máy. Con chọn lại nhé!'
+            }
+          ]
+        },
+
+        // ==================== NHÓM 4: YÊU THƯƠNG & CHIA SẺ (24 - 30) ====================
+        {
+          id: 24,
+          category: 'love',
+          icon: '🧹',
+          title: 'Giúp bố mẹ việc nhà vừa sức',
+          story: 'Chiều đi làm về, mẹ bé Su đang bận nấu cơm trong bếp. Thấy chậu rau mẹ vừa nhặt xong, Su liền chạy tới hỏi: "Mẹ ơi, con giúp mẹ xếp bát đũa lên bàn và lau bàn ăn nhé!". Ăn cơm xong, Su lại giúp mẹ gấp quần áo nhỏ của mình. Tuy chỉ là những việc nhỏ vừa sức học sinh lớp 2, nhưng nụ cười hạnh phúc của mẹ làm Su thấy ấm áp vô cùng.',
+          remember: [
+            'Bố mẹ đi làm cả ngày rất vất vả, con hãy chủ động phụ giúp những việc vừa sức.',
+            'Các việc lớp 2 làm rất giỏi: xếp bát đũa, lau bàn, quét nhà, tưới cây, gấp quần áo nhỏ.',
+            'Làm việc nhà với tâm trạng vui vẻ, không đòi hỏi phần thưởng mới làm.'
+          ],
+          quiz: [
+            {
+              question: 'Việc nhà nào dưới đây vừa sức và an toàn để học sinh lớp 2 giúp bố mẹ?',
+              options: [
+                'Tự ý dùng dao sắc thái thịt hoặc đun bếp gas một mình.',
+                'Xếp bát đũa ra bàn ăn, lau bàn, tưới cây hoặc gấp quần áo.',
+                'Trèo lên ghế cao lau quạt trần.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Đúng rồi! Những việc nhẹ nhàng và an toàn ấy giúp ích cho bố mẹ rất nhiều đấy.',
+              feedbackWrong: 'Dao sắc, bếp lửa hay trèo cao rất nguy hiểm với học sinh lớp 2. Con chọn những việc an toàn, vừa sức nhé!'
+            },
+            {
+              question: 'Khi mẹ đang xách hai túi đồ đi chợ khá nặng bước vào cửa, con đang ngồi xem tivi gần đó. Con nên làm gì?',
+              options: [
+                'Chạy ra mở cửa, đỡ giúp mẹ túi đồ nhẹ hơn và rót cho mẹ cốc nước mát.',
+                'Tiếp tục xem tivi như không thấy gì.',
+                'Hỏi ngay: "Mẹ có mua bánh cho con không?".'
+              ],
+              correctIndex: 0,
+              feedbackCorrect: 'Tuyệt vời quá! Mẹ sẽ tan biến hết mệt mỏi khi có em bé tình cảm và chu đáo như con.',
+              feedbackWrong: 'Thấy mẹ xách đồ nặng, chúng mình nên chạy ra phụ giúp mẹ trước tiên nhé. Con thử chọn lại nào!'
+            }
+          ]
+        },
+        {
+          id: 25,
+          category: 'love',
+          icon: '🌈',
+          title: 'Hòa đồng, không trêu chọc bạn bè',
+          story: 'Lớp 2A có bạn Hùng mới chuyển tới, Hùng đeo kính cận dày và nói giọng miền khác nên còn hơi rụt rè. Một vài bạn định trêu chọc biệt danh xấu của Hùng. Thấy vậy, bé Vy liền lại gần mỉm cười: "Chào Hùng, mình là Vy! Giờ ra chơi cậu chơi nhảy dây với nhóm mình nhé!". Vy còn nhắc các bạn không nên trêu chọc ngoại hình ai vì mỗi người đều đáng được yêu quý.',
+          remember: [
+            'Không trêu chọc ngoại hình, giọng nói hay đặt biệt danh xấu làm bạn buồn.',
+            'Sẵn sàng kết bạn, rủ các bạn nhút nhát hoặc bạn mới cùng chơi hòa đồng.',
+            'Nếu thấy bạn bị bắt nạt hay trêu chọc, hãy bênh vực hoặc báo ngay cho thầy cô.'
+          ],
+          quiz: [
+            {
+              question: 'Một bạn trong lớp vô tình trả lời sai câu hỏi của cô giáo nên hơi ngượng ngùng. Con nên cư xử ra sao?',
+              options: [
+                'Cười ồ lên chê bai bạn.',
+                'Không cười chê bạn, mỉm cười động viên bạn cố gắng lần sau.',
+                'Quay sang nói xấu bạn với người bên cạnh.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Thật ấm áp! Ai cũng có lúc làm sai, sự động viên của con giúp bạn tự tin hơn rất nhiều.',
+              feedbackWrong: 'Cười chê khi bạn làm sai sẽ khiến bạn rất buồn và sợ không dám phát biểu nữa. Con chọn lại nhé!'
+            },
+            {
+              question: 'Con thấy một nhóm bạn đang trêu chọc làm một bạn nhỏ hơn bật khóc ở sân trường. Con nên làm gì?',
+              options: [
+                'Đứng xem và cười theo.',
+                'Lại gần an ủi bạn nhỏ và báo cho thầy cô hoặc bác bảo vệ biết nếu các bạn không dừng lại.',
+                'Bỏ đi coi như không liên quan đến mình.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Dũng cảm và tốt bụng lắm! Biết bảo vệ bạn yếu thế là phẩm chất vô cùng đáng quý.',
+              feedbackWrong: 'Thờ ơ hay cười theo khi bạn bị bắt nạt sẽ làm bạn ấy thêm cô đơn. Con chọn cách giúp đỡ bạn nhé!'
+            }
+          ]
+        },
+        {
+          id: 26,
+          category: 'love',
+          icon: '🧸',
+          title: 'Biết chia sẻ và nhường nhịn',
+          story: 'Chiều nay cô chú đưa em Bi 4 tuổi sang nhà bé Mít chơi. Em Bi rất thích chiếc ô tô cứu hỏa mới của Mít. Ban đầu Mít hơi tiếc, nhưng nghĩ rằng chia sẻ niềm vui sẽ vui gấp đôi, Mít liền đưa ô tô cho em và cùng em đóng vai lính cứu hỏa. Hai anh em cười rộn rã cả buổi chiều, Mít nhận ra nhường nhịn em nhỏ thật là vui!',
+          remember: [
+            'Biết chia sẻ đồ chơi, bánh kẹo và niềm vui với bạn bè, anh chị em.',
+            'Mình lớn hơn thì biết nhường nhịn em nhỏ, không tranh giành gây cãi vã.',
+            'Chơi chung cùng nhau luôn vui hơn là giữ khư khư một mình.'
+          ],
+          quiz: [
+            {
+              question: 'Trong giờ ra chơi, mẹ chuẩn bị cho con một gói bánh quy ngon, thấy bạn ngồi cạnh quên mang đồ ăn sáng. Con có thể làm gì?',
+              options: [
+                'Giấu gói bánh xuống gầm bàn ăn một mình.',
+                'Vui vẻ mời bạn cùng ăn bánh với mình cho đỡ đói.',
+                'Khoe bánh ngon nhưng không cho bạn.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Trái tim con thật ngọt ngào! Chia sẻ lúc bạn cần sẽ tạo nên tình bạn vô cùng đẹp.',
+              feedbackWrong: 'Chia sẻ một chút bánh với bạn đang đói sẽ làm cả hai đều thấy vui và ấm lòng hơn nhiều. Chọn lại nhé!'
+            },
+            {
+              question: 'Ở khu vui chơi công cộng chỉ còn một chiếc xích đu mà cả con và một em bé nhỏ hơn đều muốn chơi. Con nên làm gì?',
+              options: [
+                'Chạy nhanh tới chiếm lấy ngồi chơi thật lâu không nhường ai.',
+                'Nhường em nhỏ chơi trước một lúc, hoặc đề nghị hai chị em chơi luân phiên nhau.',
+                'Đẩy em nhỏ ra để mình ngồi.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Tuyệt vời! Nhường nhịn em nhỏ hoặc chơi luân phiên là cách xử lý cực kỳ văn minh.',
+              feedbackWrong: 'Tranh giành hay đẩy em nhỏ vừa nguy hiểm vừa chưa ngoan. Con thử chọn lại cách dễ thương hơn nhé!'
+            }
+          ]
+        },
+        {
+          id: 27,
+          category: 'love',
+          icon: '💡',
+          title: 'Tiết kiệm điện và nước mỗi ngày',
+          story: 'Trước khi cả nhà ra ngoài đi ăn tối, bé Na đi một vòng kiểm tra quanh nhà: Na tắt đèn phòng học, tắt chiếc quạt đang chạy khi không có ai ngồi, và kiểm tra vòi nước phòng tắm đã khóa chặt chưa. Bố khen Na là "Đội trưởng Tiết Kiệm" vì hành động nhỏ mỗi ngày của Na vừa giúp gia đình đỡ tốn tiền, vừa bảo vệ Trái Đất xanh.',
+          remember: [
+            'Ra khỏi phòng nhớ tắt đèn, tắt quạt và các thiết bị điện không sử dụng.',
+            'Khi đánh răng hoặc xoa xà phòng rửa tay, nhớ tạm khóa vòi nước cho khỏi chảy phí.',
+            'Tiết kiệm điện nước chính là yêu thương gia đình và bảo vệ Trái Đất.'
+          ],
+          quiz: [
+            {
+              question: 'Trong lúc con đang chải răng khoảng 2 phút, vòi nước ở bồn rửa nên ở trạng thái nào?',
+              options: [
+                'Mở nước chảy liên tục cho tiện.',
+                'Khóa vòi nước lại trong lúc chải răng, khi nào súc miệng mới mở vừa đủ dùng.',
+                'Mở nước thật to để nghe tiếng nước chảy cho vui.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Xuất sắc! Khóa vòi nước lúc chải răng giúp tiết kiệm hàng chục lít nước sạch mỗi ngày đấy.',
+              feedbackWrong: 'Để nước chảy lãng phí trong lúc chải răng sẽ tốn rất nhiều nước sạch quý giá. Con chọn lại nhé!'
+            },
+            {
+              question: 'Buổi trưa trời nắng sáng rực rỡ, con học bài xong và chuẩn bị ra khỏi phòng học. Con cần nhớ điều gì?',
+              options: [
+                'Để nguyên đèn bàn và quạt chạy để lát quay lại cho mát.',
+                'Tắt công tắc đèn và quạt trước khi bước ra khỏi phòng.',
+                'Kệ đó để bố mẹ đi tắt sau.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Hoan hô Đội trưởng Tiết Kiệm! Thói quen tắt điện khi ra khỏi phòng cực kỳ đáng khen.',
+              feedbackWrong: 'Để điện và quạt chạy khi không có người vừa lãng phí điện lại không an toàn. Con chọn lại nhé!'
+            }
+          ]
+        },
+        {
+          id: 28,
+          category: 'love',
+          icon: '🐶',
+          title: 'Yêu thương động vật và thiên nhiên',
+          story: 'Nhà ông ngoại nuôi một chú cún con lông vàng tên là Mực. Mỗi lần về quê, bé Sâu rất thích vuốt ve nhẹ nhàng đầu chú cún và phụ ông đổ nước sạch vào bát cho Mực uống. Sâu không bao giờ kéo đuôi hay ném đá trêu chó mèo. Sâu hiểu rằng động vật cũng biết đau, biết vui và cần được con người đối xử dịu dàng.',
+          remember: [
+            'Đối xử dịu dàng với vật nuôi, không đánh đập, kéo đuôi hay trêu chọc động vật.',
+            'Không ném đá chim chóc, không phá tổ chim hay vứt đồ ăn lạ cho thú ở sở thú.',
+            'Chăm sóc cây xanh và vật nuôi giúp trái tim con thêm nhân hậu.'
+          ],
+          quiz: [
+            {
+              question: 'Khi đi tham quan sở thú và thấy chú khỉ trong chuồng, con nên làm gì?',
+              options: [
+                'Ném bánh kẹo hoặc vỏ chai vào chuồng trêu chú khỉ.',
+                'Đứng đúng vạch an toàn ngắm nhìn vui vẻ, không ném đồ hay trêu chọc động vật.',
+                'Lấy que chọc qua hàng rào xem khỉ phản ứng thế nào.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Đúng rồi! Thức ăn lạ có thể làm các bạn động vật bị đau bụng, còn chọc phá sẽ làm chúng sợ hãi.',
+              feedbackWrong: 'Ném đồ ăn lạ hay lấy que chọc rất hại cho động vật và nguy hiểm cho chính con. Con chọn lại nhé!'
+            },
+            {
+              question: 'Trên đường đi học, con thấy một chú mèo con lạc đường đang run rẩy sợ hãi. Cách cư xử nào thể hiện lòng yêu thương?',
+              options: [
+                'Hô to đuổi chú mèo chạy đi cho vui.',
+                'Giữ khoảng cách nhẹ nhàng không làm mèo sợ, và nhờ người lớn hoặc bố mẹ xem giúp đỡ chú mèo.',
+                'Lấy sỏi nhỏ ném về phía chú mèo.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Con có một trái tim thật nhân hậu! Nhờ người lớn giúp đỡ vừa tốt bụng lại đảm bảo an toàn không bị mèo cào.',
+              feedbackWrong: 'Xua đuổi hay ném sỏi sẽ làm chú mèo bị thương và hoảng sợ thêm. Con chọn cách nhân hậu hơn nhé!'
+            }
+          ]
+        },
+        {
+          id: 29,
+          category: 'love',
+          icon: '👵',
+          title: 'Kính yêu, quan tâm ông bà và người lớn tuổi',
+          story: 'Tối cuối tuần, thấy bà ngoại hay bị mỏi vai, bé Cốm liền chạy tới đấm lưng thật nhẹ nhàng cho bà và kể cho bà nghe chuyện vui ở lớp 2. Thỉnh thoảng cuối tuần không về quê được, Cốm lại chủ động nhờ mẹ gọi video hỏi thăm sức khỏe ông bà. Nhìn ánh mắt ông bà cười hiền hậu, Cốm thấy lòng vui rộn ràng.',
+          remember: [
+            'Thường xuyên hỏi thăm, trò chuyện và lắng nghe ông bà kể chuyện.',
+            'Giúp ông bà những việc nhỏ như lấy nước, lấy kính, đấm lưng, dắt tay khi đi bộ.',
+            'Luôn lễ phép, kiên nhẫn nói rõ ràng khi trò chuyện với người lớn tuổi.'
+          ],
+          quiz: [
+            {
+              question: 'Ông nội lớn tuổi nên tai hơi nghe không rõ, hỏi lại con hai lần câu chuyện con vừa kể. Con nên làm gì?',
+              options: [
+                'Khó chịu, nhăn mặt và không kể nữa.',
+                'Mỉm cười kiên nhẫn, lại gần ông và kể lại thật chậm rãi, rõ ràng cho ông nghe.',
+                'Nói thật nhanh cho xong.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Tuyệt vời quá! Sự kiên nhẫn và yêu thương của con chính là món quà quý giá nhất dành cho ông.',
+              feedbackWrong: 'Ông nội lớn tuổi nên nghe chậm hơn một chút, con đừng khó chịu mà hãy kiên nhẫn với ông nhé! Chọn lại nào.'
+            },
+            {
+              question: 'Con có thể làm điều nhỏ bé nào sau đây để ông bà vui mỗi khi sang thăm?',
+              options: [
+                'Chỉ ngồi một góc chơi điện thoại suốt buổi.',
+                'Ôm ông bà, rót nước mời ông bà, kể chuyện học tập và hỏi thăm sức khỏe ông bà.',
+                'Chạy nghịch la hét làm ông bà đau đầu.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Chính xác! Ông bà luôn mong được nghe giọng nói và nhận cái ôm ấm áp của cháu ngoan.',
+              feedbackWrong: 'Mải chơi điện thoại hay làm ồn sẽ không giúp ông bà cảm nhận được tình yêu của con đâu. Chọn lại nhé!'
+            }
+          ]
+        },
+        {
+          id: 30,
+          category: 'love',
+          icon: '👏',
+          title: 'Biết khen ngợi và chúc mừng niềm vui của bạn',
+          story: 'Cuộc thi vẽ tranh cấp trường công bố kết quả, bạn Ngân đạt giải Nhất còn bức tranh của bé Khôi chưa đạt giải. Ban đầu Khôi hơi tiếc một chút, nhưng Khôi nhanh chóng mỉm cười vỗ tay thật to và nói: "Chúc mừng Ngân nhé! Cậu vẽ ông mặt trời đẹp lắm!". Thấy Khôi chân thành như vậy, Ngân rất vui và rủ Khôi hôm sau cùng tập vẽ để cả hai cùng tiến bộ.',
+          remember: [
+            'Thật lòng vỗ tay chúc mừng khi bạn bè đạt thành tích tốt hay có niềm vui.',
+            'Nhìn thấy điểm tốt của bạn và dành lời khen chân thành mỗi ngày.',
+            'Không ghen tị khi bạn giỏi hơn mình, mà xem đó là động lực để mình cố gắng hơn.'
+          ],
+          quiz: [
+            {
+              question: 'Bạn cùng bàn hôm nay viết chữ rất đẹp và được cô giáo khen trước lớp. Con nên nói gì với bạn?',
+              options: [
+                '"Chữ cậu hôm nay đẹp quá, chúc mừng cậu nhé! Chỉ tớ bí quyết viết đẹp với!"',
+                '"Chắc tại cô nhìn nhầm thôi, chữ tớ đẹp hơn!"',
+                'Im lặng tỏ vẻ không thích.'
+              ],
+              correctIndex: 0,
+              feedbackCorrect: 'Xuất sắc! Lời khen chân thành làm bạn hạnh phúc và còn giúp con học hỏi thêm điều hay từ bạn.',
+              feedbackWrong: 'Ghen tị hay chê bai không làm mình giỏi hơn mà còn làm mất tình bạn. Con chọn lời chúc mừng thật đẹp nhé!'
+            },
+            {
+              question: 'Khi con chơi trò chơi cùng các bạn mà đội bạn giành chiến thắng, cách hành xử văn minh nhất là gì?',
+              options: [
+                'Khóc nhè, giận dỗi không chơi nữa.',
+                'Vui vẻ vỗ tay chúc mừng đội bạn: "Các bạn chơi hay quá! Lần sau tụi mình sẽ cố gắng hơn!".',
+                'Đổ lỗi tại các bạn trong đội mình chơi kém.'
+              ],
+              correctIndex: 1,
+              feedbackCorrect: 'Quá đỉnh! Chơi đẹp, biết chúc mừng người thắng là phong thái của một Đại Sứ Văn Minh thực thụ!',
+              feedbackWrong: 'Trong trò chơi có thắng có thua, quan trọng nhất là niềm vui và tinh thần chơi đẹp. Con chọn lại nhé!'
+            }
+          ]
+        }
+      ];
+
+      /* =====================================================================
+         2. HELPER UTILITIES (LOCAL DATE, STORAGE, AUDIO, SPEECH, CONFETTI)
+         ===================================================================== */
+
+      /** Format a Date object into local YYYY-MM-DD (safe for UTC+7 Vietnam timezone) */
+      function getLocalDateStr(date = new Date()) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      /** Parse YYYY-MM-DD into a local Date object at noon to avoid DST/midnight shifts */
+      function parseLocalDate(str) {
+        const [y, m, d] = str.split('-').map(Number);
+        return new Date(y, m - 1, d, 12, 0, 0);
+      }
+
+      /** Add days to a YYYY-MM-DD string */
+      function addDaysStr(dateStr, delta) {
+        const dt = parseLocalDate(dateStr);
+        dt.setDate(dt.getDate() + delta);
+        return getLocalDateStr(dt);
+      }
+
+      /** Format YYYY-MM-DD to Vietnamese readable display */
+      function formatDateVN(dateStr) {
+        const today = getLocalDateStr();
+        const yesterday = addDaysStr(today, -1);
+        const [y, m, d] = dateStr.split('-');
+        const base = `${d}/${m}/${y}`;
+        if (dateStr === today) return `Hôm nay, ${base}`;
+        if (dateStr === yesterday) return `Hôm qua, ${base}`;
+        const weekdays = ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
+        const wd = weekdays[parseLocalDate(dateStr).getDay()];
+        return `${wd}, ${base}`;
+      }
+
+      /** Escape HTML to prevent XSS from user inputs */
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /** Web Audio API Synthesizer (Cheerful kid-friendly sounds, zero external audio) */
+      const SoundFX = (() => {
+        let ctx = null;
+        function getCtx() {
+          if (!state.soundEnabled) return null;
+          try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            if (!ctx) ctx = new AudioCtx();
+            if (ctx.state === 'suspended') ctx.resume();
+            return ctx;
+          } catch (e) {
+            return null;
+          }
+        }
+
+        function playTone(freq, duration, type = 'sine', volume = 0.14, delay = 0) {
+          const audio = getCtx();
+          if (!audio) return;
+          try {
+            const now = audio.currentTime + delay;
+            const osc = audio.createOscillator();
+            const gain = audio.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+            osc.connect(gain);
+            gain.connect(audio.destination);
+            osc.start(now);
+            osc.stop(now + duration + 0.02);
+          } catch (e) {
+            // Silently ignore audio errors on restricted devices
+          }
+        }
+
+        return {
+          pop() {
+            playTone(580, 0.09, 'sine', 0.12, 0);
+            playTone(760, 0.08, 'sine', 0.08, 0.04);
+          },
+          untick() {
+            playTone(420, 0.09, 'sine', 0.08, 0);
+            playTone(320, 0.08, 'sine', 0.06, 0.04);
+          },
+          correct() {
+            playTone(523.25, 0.14, 'triangle', 0.15, 0);     // C5
+            playTone(659.25, 0.14, 'triangle', 0.15, 0.09);  // E5
+            playTone(783.99, 0.24, 'triangle', 0.16, 0.18);  // G5
+          },
+          wrong() {
+            playTone(310, 0.14, 'sine', 0.11, 0);
+            playTone(260, 0.18, 'sine', 0.10, 0.12);
+          },
+          celebrate() {
+            const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+            const times = [0, 0.1, 0.2, 0.32, 0.46, 0.56];
+            notes.forEach((n, i) => playTone(n, 0.22, 'triangle', 0.16, times[i]));
+          }
+        };
+      })();
+
+      /** Web Speech API helper for Vietnamese Read-Aloud */
+      const SpeechHelper = (() => {
+        let currentBtnId = null;
+
+        function stop() {
+          try {
+            if ('speechSynthesis' in window) {
+              window.speechSynthesis.cancel();
+            }
+          } catch (e) {}
+          resetBtnUI();
+        }
+
+        function resetBtnUI() {
+          if (currentBtnId) {
+            const btn = document.getElementById(currentBtnId);
+            if (btn && btn.dataset.originalLabel) {
+              btn.innerHTML = btn.dataset.originalLabel;
+              btn.classList.remove('ring-2', 'ring-sky-400', 'bg-sky-200');
+            }
+            currentBtnId = null;
+          }
+        }
+
+        function speak(text, btnId) {
+          if (!('speechSynthesis' in window)) {
+            showToast('Trình duyệt của con chưa hỗ trợ đọc giọng nói rồi 😅', 'amber');
+            return;
+          }
+          // Toggle off if clicking the same active button
+          if (currentBtnId === btnId) {
+            stop();
+            return;
+          }
+          stop();
+          try {
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'vi-VN';
+            utter.rate = 0.92;
+            utter.pitch = 1.05;
+
+            const voices = window.speechSynthesis.getVoices();
+            const viVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('vi'));
+            if (viVoice) utter.voice = viVoice;
+
+            const btn = document.getElementById(btnId);
+            if (btn) {
+              if (!btn.dataset.originalLabel) btn.dataset.originalLabel = btn.innerHTML;
+              btn.innerHTML = '⏹️ Dừng đọc';
+              btn.classList.add('ring-2', 'ring-sky-400', 'bg-sky-200');
+              currentBtnId = btnId;
+            }
+
+            utter.onend = () => resetBtnUI();
+            utter.onerror = () => resetBtnUI();
+            window.speechSynthesis.speak(utter);
+          } catch (e) {
+            showToast('Không thể phát giọng đọc lúc này.', 'amber');
+            resetBtnUI();
+          }
+        }
+
+        return { speak, stop };
+      })();
+
+      /** Fullscreen Confetti Burst Engine */
+      const Confetti = (() => {
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animId = null;
+
+        function resize() {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        const colors = ['#38BDF8', '#FACC15', '#34D399', '#FB7185', '#A78BFA', '#FB923C'];
+
+        function launch(count = 95) {
+          resize();
+          for (let i = 0; i < count; i++) {
+            particles.push({
+              x: canvas.width * (0.2 + Math.random() * 0.6),
+              y: canvas.height * 0.25 + (Math.random() - 0.5) * 80,
+              vx: (Math.random() - 0.5) * 14,
+              vy: -Math.random() * 12 - 3,
+              size: Math.random() * 8 + 5,
+              color: colors[Math.floor(Math.random() * colors.length)],
+              rotation: Math.random() * 360,
+              rotSpeed: (Math.random() - 0.5) * 12,
+              life: 1,
+              decay: 0.008 + Math.random() * 0.007,
+              shape: Math.random() > 0.4 ? 'rect' : 'circle'
+            });
+          }
+          if (!animId) loop();
+        }
+
+        function loop() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.32;
+            p.vx *= 0.99;
+            p.rotation += p.rotSpeed;
+            p.life -= p.decay;
+
+            if (p.life <= 0 || p.y > canvas.height + 30) {
+              particles.splice(i, 1);
+              continue;
+            }
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rotation * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            if (p.shape === 'rect') {
+              ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.6);
+            } else {
+              ctx.beginPath();
+              ctx.arc(0, 0, p.size / 2.2, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+          if (particles.length > 0) {
+            animId = requestAnimationFrame(loop);
+          } else {
+            animId = null;
+          }
+        }
+
+        return { launch };
+      })();
+
+      /** Friendly Toast Banner */
+      function showToast(message, tone = 'sky') {
+        const container = document.getElementById('toast-container');
+        const toneMap = {
+          sky: 'bg-sky-600 text-white border-sky-300',
+          emerald: 'bg-emerald-600 text-white border-emerald-300',
+          amber: 'bg-amber-500 text-white border-amber-200',
+          rose: 'bg-rose-500 text-white border-rose-200'
+        };
+        const el = document.createElement('div');
+        el.className = `pointer-events-auto px-4 py-2.5 rounded-2xl shadow-lg border font-bold text-sm text-center animate-pop ${toneMap[tone] || toneMap.sky}`;
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.transition = 'opacity 0.3s, transform 0.3s';
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(-8px)';
+          setTimeout(() => el.remove(), 320);
+        }, 2600);
+      }
+
+      /** Custom Modal Controller */
+      const Modal = (() => {
+        const overlay = document.getElementById('custom-modal');
+        const titleEl = document.getElementById('modal-title');
+        const bodyEl = document.getElementById('modal-body');
+        const actionsEl = document.getElementById('modal-actions');
+        const closeX = document.getElementById('modal-close-x');
+
+        function close() {
+          overlay.classList.add('hidden');
+          overlay.classList.remove('flex');
+        }
+
+        closeX.addEventListener('click', close);
+        overlay.addEventListener('click', (e) => {
+          if (e.target === overlay) close();
+        });
+
+        function open({ title, bodyHTML, actions = [] }) {
+          titleEl.textContent = title;
+          bodyEl.innerHTML = bodyHTML;
+          actionsEl.innerHTML = '';
+          actions.forEach((act) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = act.className || 'px-4 py-2.5 rounded-2xl font-bold text-sm transition active:scale-95';
+            btn.textContent = act.label;
+            btn.addEventListener('click', () => {
+              if (act.onClick) {
+                const keepOpen = act.onClick();
+                if (keepOpen !== true) close();
+              } else {
+                close();
+              }
+            });
+            actionsEl.appendChild(btn);
+          });
+          overlay.classList.remove('hidden');
+          overlay.classList.add('flex');
+        }
+
+        return { open, close };
+      })();
+
+      /* =====================================================================
+         3. APPLICATION STATE & PERSISTENCE (localStorage)
+         ===================================================================== */
+      function getDefaultState() {
+        return {
+          childName: 'Bé Ngoan',
+          soundEnabled: true,
+          totalEarnedStars: 0,
+          spentStars: 0,
+          completedLessons: {}, // { "1": { date: "YYYY-MM-DD" } }
+          dailyChecks: {},      // { "YYYY-MM-DD": { checkedIds: [], proudTags: [], proudNote: "", stamped: false } }
+          checklistItems: JSON.parse(JSON.stringify(DEFAULT_CHECKLIST)),
+          rewards: JSON.parse(JSON.stringify(DEFAULT_REWARDS)),
+          redeemHistory: []     // [{ id, title, icon, cost, date, time }]
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return getDefaultState();
+          const parsed = JSON.parse(raw);
+          const def = getDefaultState();
+          return {
+            ...def,
+            ...parsed,
+            completedLessons: parsed.completedLessons && typeof parsed.completedLessons === 'object' ? parsed.completedLessons : {},
+            dailyChecks: parsed.dailyChecks && typeof parsed.dailyChecks === 'object' ? parsed.dailyChecks : {},
+            checklistItems: Array.isArray(parsed.checklistItems) && parsed.checklistItems.length > 0 ? parsed.checklistItems : def.checklistItems,
+            rewards: Array.isArray(parsed.rewards) ? parsed.rewards : def.rewards,
+            redeemHistory: Array.isArray(parsed.redeemHistory) ? parsed.redeemHistory : []
+          };
+        } catch (e) {
+          return getDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          showToast('Bộ nhớ trình duyệt bị đầy hoặc hạn chế lưu dữ liệu.', 'rose');
+        }
+      }
+
+      let state = loadState();
+
+      // Ephemeral UI State (Not saved to localStorage)
+      const ui = {
+        activeTab: 'today',
+        selectedLessonId: null,     // Auto-picked to next uncompleted lesson
+        lessonStep: 1,              // 1: Story, 2: 3 Takeaways, 3: 2-Question Quiz
+        quizSession: {              // Tracks current answers for selectedLessonId
+          lessonId: null,
+          q0Solved: false,
+          q1Solved: false,
+          q0WrongIdx: null,
+          q1WrongIdx: null
+        },
+        selectedCheckDate: getLocalDateStr(),
+        mapFilter: 'all',
+        calendarYear: new Date().getFullYear(),
+        calendarMonth: new Date().getMonth(), // 0..11
+        parentUnlocked: false,
+        mathGate: { a: 8, b: 7 }
+      };
+
+      function getNextSuggestedLessonId() {
+        for (let i = 0; i < LESSONS.length; i++) {
+          if (!state.completedLessons[LESSONS[i].id]) {
+            return LESSONS[i].id;
+          }
+        }
+        return LESSONS[LESSONS.length - 1].id;
+      }
+
+      ui.selectedLessonId = getNextSuggestedLessonId();
+
+      function getAvailableStars() {
+        return Math.max(0, (state.totalEarnedStars || 0) - (state.spentStars || 0));
+      }
+
+      function getRankInfo(totalStars) {
+        let current = RANKS[0];
+        let next = RANKS[1] || null;
+        for (let i = 0; i < RANKS.length; i++) {
+          if (totalStars >= RANKS[i].min) {
+            current = RANKS[i];
+            next = RANKS[i + 1] || null;
+          }
+        }
+        return { current, next };
+      }
+
+      function getDailyRecord(dateStr) {
+        if (!state.dailyChecks[dateStr]) {
+          state.dailyChecks[dateStr] = {
+            checkedIds: [],
+            proudTags: [],
+            proudNote: '',
+            stamped: false
+          };
+        }
+        return state.dailyChecks[dateStr];
+      }
+
+      function getDayCompletionInfo(dateStr) {
+        const rec = state.dailyChecks[dateStr];
+        const total = state.checklistItems.length;
+        if (!rec || total === 0) return { checked: 0, total, percent: 0, isGoodBadge: false };
+        const validIds = new Set(state.checklistItems.map(i => i.id));
+        const checked = rec.checkedIds.filter(id => validIds.has(id)).length;
+        const percent = Math.round((checked / total) * 100);
+        return { checked, total, percent, isGoodBadge: percent >= 80 };
+      }
+
+      /** Compute consecutive streak of active good days (Phiếu Bé Ngoan >= 80% OR lesson completed on that date) */
+      function computeStreak() {
+        const activeDates = new Set();
+        // Dates with Phiếu Bé Ngoan >= 80%
+        Object.keys(state.dailyChecks).forEach((d) => {
+          if (getDayCompletionInfo(d).isGoodBadge) activeDates.add(d);
+        });
+        // Dates with completed lessons
+        Object.values(state.completedLessons).forEach((entry) => {
+          if (entry && entry.date) activeDates.add(entry.date);
+        });
+
+        const today = getLocalDateStr();
+        const yesterday = addDaysStr(today, -1);
+        let cursor = activeDates.has(today) ? today : (activeDates.has(yesterday) ? yesterday : null);
+        if (!cursor) return 0;
+
+        let streak = 0;
+        while (activeDates.has(cursor)) {
+          streak++;
+          cursor = addDaysStr(cursor, -1);
+        }
+        return streak;
+      }
+
+      function resetQuizSessionForLesson(lessonId) {
+        if (ui.quizSession.lessonId !== lessonId) {
+          ui.quizSession = {
+            lessonId,
+            q0Solved: false,
+            q1Solved: false,
+            q0WrongIdx: null,
+            q1WrongIdx: null
+          };
+        }
+      }
+
+      function generateMathGate() {
+        ui.mathGate = {
+          a: Math.floor(Math.random() * 9) + 5, // 5..13
+          b: Math.floor(Math.random() * 8) + 4  // 4..11
+        };
+      }
+      generateMathGate();
+
+      /* =====================================================================
+         4. HEADER & NAVIGATION RENDERING
+         ===================================================================== */
+      function renderHeader() {
+        const totalStars = state.totalEarnedStars || 0;
+        const availStars = getAvailableStars();
+        const { current } = getRankInfo(totalStars);
+        const streak = computeStreak();
+
+        document.getElementById('header-child-name').textContent = state.childName || 'Bé Ngoan';
+        document.getElementById('header-rank-icon').textContent = current.icon;
+        document.getElementById('header-rank-title').textContent = current.title;
+        document.getElementById('header-stars').textContent = availStars;
+        document.getElementById('header-streak').textContent = streak;
+        document.getElementById('btn-sound-toggle').textContent = state.soundEnabled ? '🔊' : '🔇';
+      }
+
+      function updateNavigationUI() {
+        document.querySelectorAll('.nav-btn-desktop').forEach((btn) => {
+          const isActive = btn.dataset.tab === ui.activeTab;
+          btn.className = isActive
+            ? 'nav-btn-desktop flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl font-extrabold text-sm transition bg-sky-500 text-white shadow-md'
+            : 'nav-btn-desktop flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl font-bold text-sm transition bg-slate-50 text-slate-600 hover:bg-sky-50 hover:text-sky-700';
+        });
+
+        document.querySelectorAll('.nav-btn-mobile').forEach((btn) => {
+          const isActive = btn.dataset.tab === ui.activeTab;
+          btn.className = isActive
+            ? 'nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-2xl transition active:scale-95 bg-sky-100 text-sky-700'
+            : 'nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-2xl transition active:scale-95 text-slate-500 hover:bg-slate-50';
+        });
+
+        document.querySelectorAll('.tab-panel').forEach((sec) => {
+          sec.classList.toggle('hidden', sec.id !== `tab-${ui.activeTab}`);
+        });
+      }
+
+      function switchTab(tabName) {
+        SpeechHelper.stop();
+        ui.activeTab = tabName;
+        SoundFX.pop();
+        updateNavigationUI();
+        renderActiveTab();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderActiveTab() {
+        renderHeader();
+        if (ui.activeTab === 'today') renderTodayTab();
+        else if (ui.activeTab === 'check') renderCheckTab();
+        else if (ui.activeTab === 'map') renderMapTab();
+        else if (ui.activeTab === 'rewards') renderRewardsTab();
+      }
+
+      /* =====================================================================
+         5. TAB 1: "HÔM NAY" (DAILY LESSON + 3 INTERACTIVE STEPS)
+         ===================================================================== */
+      function renderTodayTab() {
+        const container = document.getElementById('tab-today');
+        const lesson = LESSONS.find(l => l.id === ui.selectedLessonId) || LESSONS[0];
+        const cat = CATEGORIES[lesson.category];
+        const isCompleted = Boolean(state.completedLessons[lesson.id]);
+        const suggestedId = getNextSuggestedLessonId();
+        const isSuggested = lesson.id === suggestedId;
+        const completedCount = Object.keys(state.completedLessons).length;
+
+        resetQuizSessionForLesson(lesson.id);
+
+        // Build Step Content HTML
+        let stepHTML = '';
+        if (ui.lessonStep === 1) {
+          stepHTML = `
+            <div class="animate-pop">
+              <div class="flex flex-col sm:flex-row items-center gap-4 bg-gradient-to-br from-sky-50 via-white to-amber-50/70 rounded-3xl p-5 border-2 border-sky-100">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-white shadow-soft border-2 border-amber-200 flex items-center justify-center text-6xl shrink-0">
+                  ${lesson.icon}
+                </div>
+                <div class="text-center sm:text-left flex-1">
+                  <div class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1 rounded-full border mb-2 ${cat.badgeClass}">
+                    <span>${cat.icon}</span><span>${cat.name}</span>
+                  </div>
+                  <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-800 leading-snug">
+                    Bài ${lesson.id}: ${escapeHTML(lesson.title)}
+                  </h2>
+                  ${isCompleted
+                    ? `<span class="inline-flex items-center gap-1 mt-2 text-xs font-extrabold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">✅ Đã hoàn thành (+5 ⭐)</span>`
+                    : `<span class="inline-flex items-center gap-1 mt-2 text-xs font-extrabold text-amber-800 bg-amber-100 px-3 py-1 rounded-full">✨ Hoàn thành để nhận +5 ⭐</span>`
+                  }
+                </div>
+              </div>
+
+              <div class="mt-4 bg-amber-50/70 rounded-3xl p-5 border border-amber-200/80">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <h3 class="font-display font-extrabold text-base sm:text-lg text-amber-900 flex items-center gap-2">
+                    <span>📖</span><span>Câu chuyện của bé</span>
+                  </h3>
+                  <button id="btn-read-story" type="button"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-sky-500 hover:bg-sky-600 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-sm transition">
+                    🔊 Nghe đọc
+                  </button>
+                </div>
+                <p class="text-slate-700 text-base sm:text-lg leading-relaxed font-semibold">
+                  ${escapeHTML(lesson.story)}
+                </p>
+              </div>
+
+              <div class="mt-5 flex justify-end">
+                <button id="btn-step-next-2" type="button"
+                  class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 to-cyan-500 hover:from-sky-600 hover:to-cyan-600 active:scale-95 text-white font-extrabold text-base shadow-md transition">
+                  Sang bước 2: 3 Điều Ghi Nhớ ➡️
+                </button>
+              </div>
+            </div>
+          `;
+        } else if (ui.lessonStep === 2) {
+          stepHTML = `
+            <div class="animate-pop">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div>
+                  <span class="text-xs font-extrabold text-emerald-700 uppercase tracking-wide">Bước 2 / 3</span>
+                  <h3 class="font-display font-extrabold text-xl text-slate-800 flex items-center gap-2">
+                    <span>💡</span><span>3 Điều Bé Ghi Nhớ</span>
+                  </h3>
+                </div>
+                <button id="btn-read-remember" type="button"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-sky-500 hover:bg-sky-600 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-sm transition shrink-0">
+                  🔊 Nghe đọc
+                </button>
+              </div>
+
+              <div class="space-y-3">
+                ${lesson.remember.map((point, idx) => `
+                  <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-gradient-to-r from-emerald-50 to-teal-50/50 border border-emerald-200/80 shadow-sm">
+                    <div class="w-9 h-9 rounded-2xl bg-emerald-500 text-white font-extrabold text-base flex items-center justify-center shrink-0 shadow-sm">
+                      ${idx + 1}
+                    </div>
+                    <p class="text-slate-700 font-bold text-base sm:text-lg leading-snug pt-0.5">
+                      ${escapeHTML(point)}
+                    </p>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="mt-5 flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
+                <button id="btn-step-back-1" type="button"
+                  class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold text-sm transition">
+                  ⬅️ Đọc lại câu chuyện
+                </button>
+                <button id="btn-step-next-3" type="button"
+                  class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-500 hover:to-orange-500 active:scale-95 text-white font-extrabold text-base shadow-md transition">
+                  Vào Thử Thách Tình Huống 🎯
+                </button>
+              </div>
+            </div>
+          `;
+        } else {
+          // Step 3: 2-Question Practical Scenario Quiz
+          const bothSolved = ui.quizSession.q0Solved && ui.quizSession.q1Solved;
+          stepHTML = `
+            <div class="animate-pop space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-xs font-extrabold text-amber-700 uppercase tracking-wide">Bước 3 / 3</span>
+                  <h3 class="font-display font-extrabold text-xl text-slate-800 flex items-center gap-2">
+                    <span>🎯</span><span>Thử Thách Tình Huống</span>
+                  </h3>
+                </div>
+                <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amber-800">
+                  Đúng ${(ui.quizSession.q0Solved ? 1 : 0) + (ui.quizSession.q1Solved ? 1 : 0)}/2 câu
+                </span>
+              </div>
+
+              ${lesson.quiz.map((q, qIdx) => {
+                const isSolved = qIdx === 0 ? ui.quizSession.q0Solved : ui.quizSession.q1Solved;
+                const wrongIdx = qIdx === 0 ? ui.quizSession.q0WrongIdx : ui.quizSession.q1WrongIdx;
+                return `
+                  <div class="rounded-3xl p-4 sm:p-5 border-2 transition ${isSolved ? 'bg-emerald-50/70 border-emerald-300' : 'bg-white border-sky-100 shadow-card'}">
+                    <div class="flex items-start justify-between gap-2 mb-3">
+                      <p class="font-extrabold text-slate-800 text-base sm:text-lg leading-snug">
+                        <span class="inline-block px-2.5 py-0.5 rounded-xl bg-sky-100 text-sky-700 text-sm mr-1.5">Câu ${qIdx + 1}</span>
+                        ${escapeHTML(q.question)}
+                      </p>
+                      <button id="btn-read-q-${qIdx}" type="button" data-qidx="${qIdx}"
+                        class="btn-read-quiz shrink-0 px-3 py-1.5 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 font-bold text-xs transition active:scale-95">
+                        🔊 Nghe
+                      </button>
+                    </div>
+
+                    <div class="space-y-2.5">
+                      ${q.options.map((opt, optIdx) => {
+                        let btnStyle = 'bg-slate-50 hover:bg-sky-50 border-slate-200 text-slate-700';
+                        let prefix = ['A', 'B', 'C'][optIdx];
+                        if (isSolved && optIdx === q.correctIndex) {
+                          btnStyle = 'bg-emerald-500 border-emerald-600 text-white shadow-sm';
+                          prefix = '✓';
+                        } else if (!isSolved && wrongIdx === optIdx) {
+                          btnStyle = 'bg-amber-50 border-amber-300 text-amber-900 animate-shake';
+                          prefix = '!';
+                        }
+                        return `
+                          <button type="button" data-qidx="${qIdx}" data-optidx="${optIdx}"
+                            ${isSolved ? 'disabled' : ''}
+                            class="quiz-option-btn w-full text-left p-3.5 rounded-2xl border-2 font-bold text-sm sm:text-base flex items-start gap-3 transition active:scale-[0.99] ${btnStyle}">
+                            <span class="w-7 h-7 rounded-xl flex items-center justify-center text-xs font-extrabold shrink-0 ${isSolved && optIdx === q.correctIndex ? 'bg-white/25 text-white' : 'bg-white text-sky-700 border border-slate-200'}">
+                              ${prefix}
+                            </span>
+                            <span class="leading-snug pt-0.5">${escapeHTML(opt)}</span>
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+
+                    ${isSolved ? `
+                      <div class="mt-3 p-3.5 rounded-2xl bg-emerald-100 text-emerald-900 text-sm font-bold flex items-start gap-2 animate-pop">
+                        <span class="text-lg leading-none">🌟</span>
+                        <span>${escapeHTML(q.feedbackCorrect)}</span>
+                      </div>
+                    ` : (wrongIdx !== null ? `
+                      <div class="mt-3 p-3.5 rounded-2xl bg-amber-100 text-amber-900 text-sm font-bold flex items-start gap-2 animate-pop">
+                        <span class="text-lg leading-none">💡</span>
+                        <span>${escapeHTML(q.feedbackWrong)}</span>
+                      </div>
+                    ` : '')}
+                  </div>
+                `;
+              }).join('')}
+
+              ${bothSolved ? `
+                <div class="rounded-3xl p-5 bg-gradient-to-r from-amber-100 via-yellow-50 to-emerald-100 border-2 border-amber-300 text-center space-y-3 animate-pop shadow-soft">
+                  <div class="text-4xl">🎉🏆⭐</div>
+                  <h4 class="font-display font-extrabold text-xl text-slate-800">
+                    Tuyệt vời quá, ${escapeHTML(state.childName)} ơi!
+                  </h4>
+                  <p class="text-sm sm:text-base font-bold text-slate-700">
+                    Con đã xuất sắc hoàn thành <strong>Bài ${lesson.id}: ${escapeHTML(lesson.title)}</strong>!
+                  </p>
+                  <div class="flex flex-wrap justify-center gap-2.5 pt-1">
+                    ${lesson.id < LESSONS.length ? `
+                      <button id="btn-go-next-lesson" type="button"
+                        class="px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-extrabold text-sm shadow-md transition">
+                        Học tiếp Bài ${lesson.id + 1} ➡️
+                      </button>
+                    ` : ''}
+                    <button id="btn-go-check-today" type="button"
+                      class="px-5 py-3 rounded-2xl bg-sky-500 hover:bg-sky-600 active:scale-95 text-white font-extrabold text-sm shadow-md transition">
+                      Làm Phiếu Kiểm Tra Hôm Nay ✅
+                    </button>
+                  </div>
+                </div>
+              ` : ''}
+
+              <div class="pt-2 flex justify-start">
+                <button id="btn-step-back-2" type="button"
+                  class="px-5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold text-sm transition">
+                  ⬅️ Xem lại 3 Điều Ghi Nhớ
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+        container.innerHTML = `
+          <!-- Lesson Switcher & Progress Header -->
+          <div class="bg-white rounded-3xl p-4 shadow-card border border-sky-100">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold ${isSuggested ? 'bg-amber-100 text-amber-800' : 'bg-sky-100 text-sky-700'}">
+                  ${isSuggested ? '✨ Gợi ý hôm nay' : '📘 Đang xem bài'}
+                </span>
+                <span class="text-xs font-bold text-slate-500">Tiến độ: ${completedCount}/30 bài</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="btn-prev-lesson" type="button" ${lesson.id <= 1 ? 'disabled' : ''}
+                  class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-sky-100 disabled:opacity-40 text-slate-700 font-bold text-xs transition active:scale-95">
+                  ◀ Bài trước
+                </button>
+                <button id="btn-open-map" type="button"
+                  class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 font-extrabold text-xs border border-sky-200 transition active:scale-95">
+                  🗺️ Chọn bài
+                </button>
+                <button id="btn-next-lesson" type="button" ${lesson.id >= LESSONS.length ? 'disabled' : ''}
+                  class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-sky-100 disabled:opacity-40 text-slate-700 font-bold text-xs transition active:scale-95">
+                  Bài sau ▶
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive 3-Step Pills -->
+            <div class="grid grid-cols-3 gap-2">
+              ${[
+                { step: 1, icon: '📖', label: '1. Câu chuyện' },
+                { step: 2, icon: '💡', label: '2. Ghi nhớ' },
+                { step: 3, icon: '🎯', label: '3. Thử thách' }
+              ].map(s => `
+                <button type="button" data-step="${s.step}"
+                  class="lesson-step-pill py-2.5 px-2 rounded-2xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 transition active:scale-95 border-2 ${
+                    ui.lessonStep === s.step
+                      ? 'bg-sky-500 text-white border-sky-500 shadow-sm'
+                      : 'bg-slate-50 text-slate-600 border-slate-100 hover:bg-sky-50'
+                  }">
+                  <span>${s.icon}</span><span class="truncate">${s.label}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Main Lesson Content Card -->
+          <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-soft border border-sky-100">
+            ${stepHTML}
+          </div>
+        `;
+
+        // Attach Event Listeners for Tab 1
+        container.querySelector('#btn-prev-lesson')?.addEventListener('click', () => {
+          if (lesson.id > 1) selectLesson(lesson.id - 1);
+        });
+        container.querySelector('#btn-next-lesson')?.addEventListener('click', () => {
+          if (lesson.id < LESSONS.length) selectLesson(lesson.id + 1);
+        });
+        container.querySelector('#btn-open-map')?.addEventListener('click', () => switchTab('map'));
+
+        container.querySelectorAll('.lesson-step-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            SpeechHelper.stop();
+            SoundFX.pop();
+            ui.lessonStep = Number(btn.dataset.step);
+            renderTodayTab();
+          });
+        });
+
+        container.querySelector('#btn-read-story')?.addEventListener('click', () => {
+          SpeechHelper.speak(`Bài ${lesson.id}: ${lesson.title}. ${lesson.story}`, 'btn-read-story');
+        });
+        container.querySelector('#btn-read-remember')?.addEventListener('click', () => {
+          const text = `3 điều bé ghi nhớ trong bài ${lesson.title}. Điều 1: ${lesson.remember[0]}. Điều 2: ${lesson.remember[1]}. Điều 3: ${lesson.remember[2]}.`;
+          SpeechHelper.speak(text, 'btn-read-remember');
+        });
+
+        container.querySelector('#btn-step-next-2')?.addEventListener('click', () => {
+          SpeechHelper.stop();
+          SoundFX.pop();
+          ui.lessonStep = 2;
+          renderTodayTab();
+        });
+        container.querySelector('#btn-step-back-1')?.addEventListener('click', () => {
+          SpeechHelper.stop();
+          SoundFX.pop();
+          ui.lessonStep = 1;
+          renderTodayTab();
+        });
+        container.querySelector('#btn-step-next-3')?.addEventListener('click', () => {
+          SpeechHelper.stop();
+          SoundFX.pop();
+          ui.lessonStep = 3;
+          renderTodayTab();
+        });
+        container.querySelector('#btn-step-back-2')?.addEventListener('click', () => {
+          SpeechHelper.stop();
+          SoundFX.pop();
+          ui.lessonStep = 2;
+          renderTodayTab();
+        });
+
+        container.querySelectorAll('.btn-read-quiz').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const qIdx = Number(btn.dataset.qidx);
+            const q = lesson.quiz[qIdx];
+            const text = `Câu hỏi ${qIdx + 1}: ${q.question}. Đáp án A: ${q.options[0]}. Đáp án B: ${q.options[1]}. Đáp án C: ${q.options[2]}.`;
+            SpeechHelper.speak(text, `btn-read-q-${qIdx}`);
+          });
+        });
+
+        container.querySelectorAll('.quiz-option-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const qIdx = Number(btn.dataset.qidx);
+            const optIdx = Number(btn.dataset.optidx);
+            const q = lesson.quiz[qIdx];
+
+            if (optIdx === q.correctIndex) {
+              if (qIdx === 0) {
+                ui.quizSession.q0Solved = true;
+                ui.quizSession.q0WrongIdx = null;
+              } else {
+                ui.quizSession.q1Solved = true;
+                ui.quizSession.q1WrongIdx = null;
+              }
+
+              const nowBothSolved = ui.quizSession.q0Solved && ui.quizSession.q1Solved;
+              if (nowBothSolved) {
+                const alreadyCompleted = Boolean(state.completedLessons[lesson.id]);
+                if (!alreadyCompleted) {
+                  state.completedLessons[lesson.id] = { date: getLocalDateStr() };
+                  state.totalEarnedStars += 5;
+                  saveState();
+                  renderHeader();
+                  SoundFX.celebrate();
+                  Confetti.launch(120);
+                  showToast(`🎉 Chúc mừng! Con nhận được +5 ⭐ hoàn thành Bài ${lesson.id}!`, 'emerald');
+                } else {
+                  SoundFX.celebrate();
+                  Confetti.launch(70);
+                  showToast('🌟 Con ôn bài xuất sắc quá!', 'sky');
+                }
+              } else {
+                SoundFX.correct();
+              }
+              renderTodayTab();
+            } else {
+              SoundFX.wrong();
+              if (qIdx === 0) ui.quizSession.q0WrongIdx = optIdx;
+              else ui.quizSession.q1WrongIdx = optIdx;
+              renderTodayTab();
+            }
+          });
+        });
+
+        container.querySelector('#btn-go-next-lesson')?.addEventListener('click', () => {
+          selectLesson(lesson.id + 1);
+        });
+        container.querySelector('#btn-go-check-today')?.addEventListener('click', () => {
+          ui.selectedCheckDate = getLocalDateStr();
+          switchTab('check');
+        });
+      }
+
+      function selectLesson(lessonId) {
+        SpeechHelper.stop();
+        SoundFX.pop();
+        ui.selectedLessonId = lessonId;
+        ui.lessonStep = 1;
+        resetQuizSessionForLesson(lessonId);
+        renderTodayTab();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* =====================================================================
+         6. TAB 2: "KIỂM TRA" (PHIẾU BÉ NGOAN HẰNG NGÀY)
+         ===================================================================== */
+      function renderCheckTab() {
+        const container = document.getElementById('tab-check');
+        const dateStr = ui.selectedCheckDate;
+        const todayStr = getLocalDateStr();
+        const isToday = dateStr === todayStr;
+        const rec = getDailyRecord(dateStr);
+        const { checked, total, percent, isGoodBadge } = getDayCompletionInfo(dateStr);
+
+        const groups = [
+          { key: 'morning', title: 'Buổi sáng', icon: '🌅', color: 'bg-amber-50 border-amber-200 text-amber-900' },
+          { key: 'school', title: 'Ở trường & Lúc học', icon: '🏫', color: 'bg-sky-50 border-sky-200 text-sky-900' },
+          { key: 'evening', title: 'Ở nhà & Buổi tối', icon: '🌙', color: 'bg-indigo-50 border-indigo-200 text-indigo-900' }
+        ];
+
+        container.innerHTML = `
+          <!-- Date Switcher Card -->
+          <div class="bg-white rounded-3xl p-4 shadow-card border border-sky-100">
+            <div class="flex items-center justify-between gap-2">
+              <button id="btn-date-prev" type="button"
+                class="px-3.5 py-2 rounded-2xl bg-slate-100 hover:bg-sky-100 active:scale-95 text-slate-700 font-bold text-xs sm:text-sm transition">
+                ◀ Ngày trước
+              </button>
+              <div class="text-center">
+                <div class="font-display font-extrabold text-base sm:text-lg text-slate-800">
+                  ${escapeHTML(formatDateVN(dateStr))}
+                </div>
+                ${!isToday ? `
+                  <button id="btn-date-today" type="button" class="text-xs font-extrabold text-sky-600 hover:underline mt-0.5">
+                    ↺ Quay về hôm nay
+                  </button>
+                ` : `<span class="text-xs font-bold text-emerald-600">Tick mỗi việc tốt nhận ngay +1 ⭐</span>`}
+              </div>
+              <button id="btn-date-next" type="button" ${isToday ? 'disabled' : ''}
+                class="px-3.5 py-2 rounded-2xl bg-slate-100 hover:bg-sky-100 disabled:opacity-35 active:scale-95 text-slate-700 font-bold text-xs sm:text-sm transition">
+                Ngày sau ▶
+              </button>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="mt-4">
+              <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold mb-1.5">
+                <span class="text-slate-600">Tiến độ việc tốt: <strong class="text-sky-700">${checked}/${total}</strong> mục</span>
+                <span class="${isGoodBadge ? 'text-emerald-600' : 'text-amber-600'}">${percent}%</span>
+              </div>
+              <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200">
+                <div class="h-full rounded-full transition-all duration-500 ${isGoodBadge ? 'bg-gradient-to-r from-emerald-400 to-teal-500' : 'bg-gradient-to-r from-amber-400 to-sky-400'}"
+                  style="width: ${percent}%"></div>
+              </div>
+              <p class="text-[11px] sm:text-xs text-slate-500 font-semibold mt-1.5">
+                Đạt từ <strong>80%</strong> trở lên để nhận con dấu <strong>🏆 Phiếu Bé Ngoan</strong> ngày hôm đó nhé!
+              </p>
+            </div>
+
+            <!-- Phiếu Bé Ngoan Certified Stamp -->
+            ${isGoodBadge ? `
+              <div class="mt-4 p-4 rounded-3xl bg-gradient-to-r from-amber-100 via-yellow-50 to-rose-100 border-2 border-amber-400 text-center shadow-md animate-stamp">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border-2 border-amber-400 text-amber-800 font-display font-extrabold text-base sm:text-lg shadow-sm">
+                  <span>🏆</span>
+                  <span>PHIẾU BÉ NGOAN ${isToday ? 'HÔM NAY' : 'ĐẠT CHUẨN'}</span>
+                  <span>🌸</span>
+                </div>
+                <p class="text-xs sm:text-sm font-bold text-amber-900 mt-2">
+                  Khen ngợi <strong>${escapeHTML(state.childName)}</strong> đã rất ngoan, lễ phép và có trách nhiệm!
+                </p>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Grouped Daily Checklist -->
+          <div class="space-y-4">
+            ${groups.map(g => {
+              const items = state.checklistItems.filter(item => item.timeSlot === g.key);
+              if (items.length === 0) return '';
+              return `
+                <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-sky-100">
+                  <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-2xl border font-display font-extrabold text-sm sm:text-base mb-3 ${g.color}">
+                    <span class="text-lg">${g.icon}</span>
+                    <span>${g.title}</span>
+                  </div>
+                  <div class="space-y-2.5">
+                    ${items.map(item => {
+                      const isChecked = rec.checkedIds.includes(item.id);
+                      return `
+                        <button type="button" data-check-id="${escapeHTML(item.id)}"
+                          class="check-item-btn w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl border-2 text-left transition active:scale-[0.99] ${
+                            isChecked
+                              ? 'bg-emerald-50 border-emerald-300 shadow-sm'
+                              : 'bg-slate-50/70 hover:bg-sky-50/60 border-slate-200/80'
+                          }">
+                          <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-8 h-8 rounded-xl flex items-center justify-center text-base font-extrabold shrink-0 border-2 transition ${
+                              isChecked
+                                ? 'bg-emerald-500 border-emerald-500 text-white'
+                                : 'bg-white border-slate-300 text-transparent'
+                            }">✓</span>
+                            <span class="text-xl shrink-0">${escapeHTML(item.icon || '⭐')}</span>
+                            <span class="font-bold text-sm sm:text-base leading-snug ${isChecked ? 'text-emerald-900 line-through decoration-emerald-400/70' : 'text-slate-700'}">
+                              ${escapeHTML(item.text)}
+                            </span>
+                          </div>
+                          <span class="shrink-0 text-xs font-extrabold px-2.5 py-1 rounded-full ${
+                            isChecked ? 'bg-amber-200 text-amber-900' : 'bg-white text-slate-400 border border-slate-200'
+                          }">
+                            ${isChecked ? '+1 ⭐' : '1 ⭐'}
+                          </span>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Proud Good Deeds of the Day -->
+          <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-rose-100">
+            <h3 class="font-display font-extrabold text-base sm:text-lg text-slate-800 flex items-center gap-2 mb-2">
+              <span>🌟</span><span>Việc tốt con tự hào ${isToday ? 'hôm nay' : 'ngày này'}</span>
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 font-semibold mb-3">
+              Chọn nhanh việc tốt con đã làm hoặc viết thêm 1 dòng ngắn nhé:
+            </p>
+            <div class="flex flex-wrap gap-2 mb-3.5">
+              ${PROUD_QUICK_TAGS.map(tag => {
+                const active = (rec.proudTags || []).includes(tag);
+                return `
+                  <button type="button" data-proud-tag="${escapeHTML(tag)}"
+                    class="proud-tag-btn px-3 py-2 rounded-2xl text-xs sm:text-sm font-bold border-2 transition active:scale-95 ${
+                      active
+                        ? 'bg-rose-100 border-rose-300 text-rose-800 shadow-sm'
+                        : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-rose-50'
+                    }">
+                    ${active ? '✓ ' : ''}${escapeHTML(tag)}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="flex gap-2">
+              <input id="input-proud-note" type="text" maxlength="120"
+                value="${escapeHTML(rec.proudNote || '')}"
+                placeholder="VD: Con giúp bà tưới hoa ngoài ban công..."
+                class="flex-1 min-w-0 px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-sky-400 focus:outline-none text-sm font-bold text-slate-700 bg-slate-50/50" />
+              <button id="btn-save-proud" type="button"
+                class="px-4 py-3 rounded-2xl bg-rose-500 hover:bg-rose-600 active:scale-95 text-white font-extrabold text-sm shadow-sm transition shrink-0">
+                Lưu ❤️
+              </button>
+            </div>
+          </div>
+        `;
+
+        // Listeners for Date navigation
+        container.querySelector('#btn-date-prev')?.addEventListener('click', () => {
+          SoundFX.pop();
+          ui.selectedCheckDate = addDaysStr(dateStr, -1);
+          renderCheckTab();
+        });
+        container.querySelector('#btn-date-next')?.addEventListener('click', () => {
+          if (dateStr < todayStr) {
+            SoundFX.pop();
+            ui.selectedCheckDate = addDaysStr(dateStr, 1);
+            renderCheckTab();
+          }
+        });
+        container.querySelector('#btn-date-today')?.addEventListener('click', () => {
+          SoundFX.pop();
+          ui.selectedCheckDate = todayStr;
+          renderCheckTab();
+        });
+
+        // Listeners for Checklist Items (+1 / -1 Star)
+        container.querySelectorAll('.check-item-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const itemId = btn.dataset.checkId;
+            const dayRec = getDailyRecord(dateStr);
+            const idx = dayRec.checkedIds.indexOf(itemId);
+            const wasBadge = getDayCompletionInfo(dateStr).isGoodBadge;
+
+            if (idx === -1) {
+              dayRec.checkedIds.push(itemId);
+              state.totalEarnedStars += 1;
+              SoundFX.pop();
+            } else {
+              dayRec.checkedIds.splice(idx, 1);
+              state.totalEarnedStars = Math.max(0, state.totalEarnedStars - 1);
+              SoundFX.untick();
+            }
+
+            const nowInfo = getDayCompletionInfo(dateStr);
+            if (!wasBadge && nowInfo.isGoodBadge) {
+              dayRec.stamped = true;
+              SoundFX.celebrate();
+              Confetti.launch(110);
+              showToast('🏆 Tuyệt vời! Con đã đạt PHIẾU BÉ NGOAN!', 'emerald');
+            }
+
+            saveState();
+            renderHeader();
+            renderCheckTab();
+          });
+        });
+
+        // Listeners for Proud Quick Tags
+        container.querySelectorAll('.proud-tag-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const tag = btn.dataset.proudTag;
+            const dayRec = getDailyRecord(dateStr);
+            if (!Array.isArray(dayRec.proudTags)) dayRec.proudTags = [];
+            const idx = dayRec.proudTags.indexOf(tag);
+            if (idx === -1) {
+              dayRec.proudTags.push(tag);
+              SoundFX.pop();
+            } else {
+              dayRec.proudTags.splice(idx, 1);
+              SoundFX.untick();
+            }
+            saveState();
+            renderCheckTab();
+          });
+        });
+
+        // Save custom proud note
+        const saveProudNote = () => {
+          const val = container.querySelector('#input-proud-note').value.trim();
+          const dayRec = getDailyRecord(dateStr);
+          dayRec.proudNote = val;
+          saveState();
+          SoundFX.correct();
+          showToast('Đã lưu việc tốt đáng tự hào của con! ❤️', 'rose');
+        };
+        container.querySelector('#btn-save-proud')?.addEventListener('click', saveProudNote);
+        container.querySelector('#input-proud-note')?.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') saveProudNote();
+        });
+      }
+
+      /* =====================================================================
+         7. TAB 3: "30 NGÀY" (30-LESSON MAP + MONTHLY CALENDAR HISTORY)
+         ===================================================================== */
+      function renderMapTab() {
+        const container = document.getElementById('tab-map');
+        const completedCount = Object.keys(state.completedLessons).length;
+        const suggestedId = getNextSuggestedLessonId();
+        const filteredLessons = ui.mapFilter === 'all'
+          ? LESSONS
+          : LESSONS.filter(l => l.category === ui.mapFilter);
+
+        // Calendar Computations
+        const year = ui.calendarYear;
+        const month = ui.calendarMonth; // 0..11
+        const firstDay = new Date(year, month, 1);
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        // Convert JS Sunday=0..Saturday=6 into Monday=0..Sunday=6
+        const startOffset = (firstDay.getDay() + 6) % 7;
+        const todayStr = getLocalDateStr();
+
+        let calendarCells = '';
+        for (let i = 0; i < startOffset; i++) {
+          calendarCells += `<div class="h-14 sm:h-16 rounded-2xl bg-slate-50/50"></div>`;
+        }
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          const info = getDayCompletionInfo(dStr);
+          const isFuture = dStr > todayStr;
+          const isToday = dStr === todayStr;
+
+          let cellStyle = 'bg-slate-50 text-slate-600 border-slate-100';
+          let badgeHTML = '';
+          if (info.isGoodBadge) {
+            cellStyle = 'bg-amber-100/90 text-amber-900 border-amber-300 shadow-sm';
+            badgeHTML = `<span class="text-[10px] sm:text-xs font-extrabold leading-none">🏆 ${info.checked}/${info.total}</span>`;
+          } else if (info.checked > 0) {
+            cellStyle = 'bg-sky-50 text-sky-800 border-sky-200';
+            badgeHTML = `<span class="text-[10px] sm:text-xs font-bold leading-none">⭐ ${info.checked}/${info.total}</span>`;
+          }
+
+          calendarCells += `
+            <button type="button" data-cal-date="${dStr}" ${isFuture ? 'disabled' : ''}
+              class="cal-day-btn h-14 sm:h-16 rounded-2xl border flex flex-col items-center justify-center gap-1 transition ${
+                isFuture ? 'opacity-35 cursor-not-allowed' : 'hover:scale-[1.03] active:scale-95'
+              } ${cellStyle} ${isToday ? 'ring-2 ring-sky-500 ring-offset-1' : ''}">
+              <span class="text-xs sm:text-sm font-extrabold leading-none">${d}</span>
+              ${badgeHTML || `<span class="text-[10px] text-slate-300 leading-none">·</span>`}
+            </button>
+          `;
+        }
+
+        container.innerHTML = `
+          <!-- Section 1: 30-Lesson Roadmap -->
+          <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-sky-100">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h2 class="font-display font-extrabold text-lg sm:text-xl text-slate-800 flex items-center gap-2">
+                  <span>🗺️</span><span>Bản Đồ 30 Bài Học Văn Minh</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500 font-semibold">
+                  Nhấn vào bất kỳ bài nào để học hoặc ôn lại nhé!
+                </p>
+              </div>
+              <span class="px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs sm:text-sm">
+                Đã học: ${completedCount}/30 bài
+              </span>
+            </div>
+
+            <!-- Overall Lesson Progress Bar -->
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden mb-4">
+              <div class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 rounded-full transition-all duration-500"
+                style="width: ${Math.round((completedCount / 30) * 100)}%"></div>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-3">
+              <button type="button" data-filter="all"
+                class="map-filter-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold border-2 transition ${
+                  ui.mapFilter === 'all' ? 'bg-sky-500 text-white border-sky-500' : 'bg-slate-50 text-slate-600 border-slate-200'
+                }">
+                🌈 Tất cả (30)
+              </button>
+              ${Object.values(CATEGORIES).map(cat => `
+                <button type="button" data-filter="${cat.id}"
+                  class="map-filter-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold border-2 transition ${
+                    ui.mapFilter === cat.id ? 'bg-sky-500 text-white border-sky-500' : 'bg-slate-50 text-slate-600 border-slate-200'
+                  }">
+                  ${cat.icon} ${cat.shortName}
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- 30 Lesson Tiles Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 sm:gap-3">
+              ${filteredLessons.map(lesson => {
+                const done = Boolean(state.completedLessons[lesson.id]);
+                const isCurrent = lesson.id === suggestedId && !done;
+                let tileStyle = 'bg-slate-50/70 border-slate-200 hover:border-sky-300 hover:bg-sky-50/60';
+                let statusPill = `<span class="text-[10px] font-bold text-slate-400">Chưa học</span>`;
+                if (done) {
+                  tileStyle = 'bg-emerald-50 border-emerald-300 shadow-sm';
+                  statusPill = `<span class="text-[10px] font-extrabold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">✅ +5⭐</span>`;
+                } else if (isCurrent) {
+                  tileStyle = 'bg-amber-50 border-amber-400 ring-2 ring-amber-200 shadow-sm';
+                  statusPill = `<span class="text-[10px] font-extrabold text-amber-800 bg-amber-200 px-2 py-0.5 rounded-full">✨ Đang học</span>`;
+                }
+                return `
+                  <button type="button" data-open-lesson="${lesson.id}"
+                    class="lesson-tile-btn p-3 rounded-2xl border-2 text-left flex flex-col justify-between gap-2 transition active:scale-95 ${tileStyle}">
+                    <div class="flex items-center justify-between gap-1">
+                      <span class="text-xs font-extrabold text-slate-500">Bài ${lesson.id}</span>
+                      ${statusPill}
+                    </div>
+                    <div class="text-3xl text-center py-1">${lesson.icon}</div>
+                    <div class="font-bold text-xs text-slate-800 leading-snug line-clamp-2 min-h-[2rem]">
+                      ${escapeHTML(lesson.title)}
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Section 2: Monthly Calendar History -->
+          <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-sky-100">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h2 class="font-display font-extrabold text-lg sm:text-xl text-slate-800 flex items-center gap-2">
+                  <span>📅</span><span>Lịch Rèn Luyện Tháng ${month + 1}/${year}</span>
+                </h2>
+                <p class="text-xs text-slate-500 font-semibold">
+                  Nhấn vào một ngày để xem lại Phiếu Kiểm Tra ngày hôm đó.
+                </p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="btn-cal-prev" type="button"
+                  class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-sky-100 font-bold text-xs text-slate-700 transition active:scale-95">
+                  ◀ Tháng trước
+                </button>
+                <button id="btn-cal-next" type="button"
+                  class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-sky-100 font-bold text-xs text-slate-700 transition active:scale-95">
+                  Tháng sau ▶
+                </button>
+              </div>
+            </div>
+
+            <!-- Weekday Headers -->
+            <div class="grid grid-cols-7 gap-1.5 text-center text-xs font-extrabold text-slate-400 mb-2">
+              <div>T2</div><div>T3</div><div>T4</div><div>T5</div><div>T6</div><div>T7</div><div class="text-rose-400">CN</div>
+            </div>
+
+            <!-- Days Grid -->
+            <div class="grid grid-cols-7 gap-1.5">
+              ${calendarCells}
+            </div>
+
+            <!-- Legend -->
+            <div class="mt-4 flex flex-wrap items-center gap-3 text-xs font-bold text-slate-600">
+              <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded-md bg-amber-100 border border-amber-300 inline-block"></span> 🏆 Phiếu Bé Ngoan (≥80%)</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded-md bg-sky-50 border border-sky-200 inline-block"></span> ⭐ Có làm việc tốt</span>
+            </div>
+          </div>
+        `;
+
+        // Listeners
+        container.querySelectorAll('.map-filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            SoundFX.pop();
+            ui.mapFilter = btn.dataset.filter;
+            renderMapTab();
+          });
+        });
+
+        container.querySelectorAll('.lesson-tile-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = Number(btn.dataset.openLesson);
+            ui.selectedLessonId = id;
+            ui.lessonStep = 1;
+            resetQuizSessionForLesson(id);
+            switchTab('today');
+          });
+        });
+
+        container.querySelector('#btn-cal-prev')?.addEventListener('click', () => {
+          SoundFX.pop();
+          ui.calendarMonth--;
+          if (ui.calendarMonth < 0) {
+            ui.calendarMonth = 11;
+            ui.calendarYear--;
+          }
+          renderMapTab();
+        });
+        container.querySelector('#btn-cal-next')?.addEventListener('click', () => {
+          SoundFX.pop();
+          ui.calendarMonth++;
+          if (ui.calendarMonth > 11) {
+            ui.calendarMonth = 0;
+            ui.calendarYear++;
+          }
+          renderMapTab();
+        });
+
+        container.querySelectorAll('.cal-day-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const dStr = btn.dataset.calDate;
+            if (dStr && dStr <= todayStr) {
+              ui.selectedCheckDate = dStr;
+              switchTab('check');
+            }
+          });
+        });
+      }
+
+      /* =====================================================================
+         8. TAB 4: "ĐỔI QUÀ & PHỤ HUYNH" (REWARDS + PARENT CORNER WITH MATH GATE)
+         ===================================================================== */
+      function renderRewardsTab() {
+        const container = document.getElementById('tab-rewards');
+        const availStars = getAvailableStars();
+        const totalStars = state.totalEarnedStars || 0;
+        const { current, next } = getRankInfo(totalStars);
+
+        let rankProgressPct = 100;
+        let nextRankText = 'Con đã đạt danh hiệu cao nhất! 👑';
+        if (next) {
+          const span = next.min - current.min;
+          rankProgressPct = Math.min(100, Math.round(((totalStars - current.min) / span) * 100));
+          nextRankText = `Còn ${next.min - totalStars} ⭐ tích lũy nữa để lên cấp ${next.icon} ${next.title}!`;
+        }
+
+        const slotLabels = { morning: '🌅 Buổi sáng', school: '🏫 Ở trường', evening: '🌙 Buổi tối' };
+
+        container.innerHTML = `
+          <!-- Rank & Star Wallet Banner -->
+          <div class="bg-gradient-to-r from-amber-100 via-yellow-50 to-sky-100 rounded-3xl p-5 border-2 border-amber-200 shadow-card">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <div class="w-16 h-16 rounded-3xl bg-white shadow-sm border-2 border-amber-300 flex items-center justify-center text-4xl shrink-0">
+                  ${current.icon}
+                </div>
+                <div>
+                  <div class="text-xs font-extrabold text-amber-800 uppercase tracking-wide">Danh hiệu hiện tại</div>
+                  <h2 class="font-display font-extrabold text-xl text-slate-800">${current.title}</h2>
+                  <p class="text-xs font-bold text-slate-600 mt-0.5">${nextRankText}</p>
+                </div>
+              </div>
+              <div class="bg-white/90 rounded-2xl px-4 py-3 border border-amber-200 text-center shrink-0 shadow-sm">
+                <div class="text-xs font-bold text-slate-500">Sao có thể đổi quà</div>
+                <div class="font-display font-extrabold text-2xl text-amber-600">⭐ ${availStars}</div>
+                <div class="text-[11px] font-bold text-slate-400">Tổng tích lũy: ${totalStars} ⭐</div>
+              </div>
+            </div>
+            <div class="mt-3.5 w-full h-3 bg-white/80 rounded-full overflow-hidden border border-amber-200">
+              <div class="h-full bg-gradient-to-r from-amber-400 to-emerald-400 rounded-full transition-all duration-500"
+                style="width: ${rankProgressPct}%"></div>
+            </div>
+          </div>
+
+          <!-- Gift Shop Section -->
+          <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-sky-100">
+            <h3 class="font-display font-extrabold text-lg sm:text-xl text-slate-800 flex items-center gap-2 mb-3">
+              <span>🎁</span><span>Kho Quà Của Bé</span>
+            </h3>
+
+            ${state.rewards.length === 0 ? `
+              <p class="text-sm text-slate-500 font-semibold py-4 text-center">Chưa có phần thưởng nào. Bố mẹ hãy thêm ở Góc Phụ Huynh bên dưới nhé!</p>
+            ` : `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${state.rewards.map(r => {
+                  const canAfford = availStars >= r.cost;
+                  return `
+                    <div class="p-4 rounded-3xl border-2 flex flex-col justify-between gap-3 transition ${
+                      canAfford ? 'bg-gradient-to-br from-white to-amber-50/70 border-amber-200 shadow-sm' : 'bg-slate-50/70 border-slate-200'
+                    }">
+                      <div class="flex items-start gap-3">
+                        <div class="w-14 h-14 rounded-2xl bg-white border border-amber-100 shadow-sm flex items-center justify-center text-3xl shrink-0">
+                          ${escapeHTML(r.icon || '🎁')}
+                        </div>
+                        <div class="min-w-0 flex-1">
+                          <h4 class="font-extrabold text-slate-800 text-base leading-snug">${escapeHTML(r.title)}</h4>
+                          <span class="inline-flex items-center gap-1 mt-1.5 text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">
+                            ⭐ ${r.cost} sao
+                          </span>
+                        </div>
+                      </div>
+                      <button type="button" data-redeem-id="${escapeHTML(r.id)}" ${canAfford ? '' : 'disabled'}
+                        class="btn-redeem-reward w-full py-2.5 px-4 rounded-2xl font-extrabold text-sm transition active:scale-95 ${
+                          canAfford
+                            ? 'bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-500 hover:to-orange-500 text-white shadow-sm'
+                            : 'bg-slate-200 text-slate-500 cursor-not-allowed'
+                        }">
+                        ${canAfford ? '🎉 Đổi quà ngay!' : `Còn thiếu ${r.cost - availStars} ⭐`}
+                      </button>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+
+            <!-- Redeem History -->
+            <div class="mt-5 pt-4 border-t border-slate-100">
+              <h4 class="font-display font-extrabold text-sm sm:text-base text-slate-700 mb-2.5 flex items-center gap-1.5">
+                <span>🧾</span><span>Lịch sử đổi quà (${state.redeemHistory.length})</span>
+              </h4>
+              ${state.redeemHistory.length === 0 ? `
+                <p class="text-xs sm:text-sm text-slate-400 font-semibold">Bé chưa đổi phần quà nào. Chăm ngoan tích sao để đổi quà nhé!</p>
+              ` : `
+                <div class="space-y-2 max-h-56 overflow-y-auto pr-1">
+                  ${state.redeemHistory.map(h => `
+                    <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-emerald-50/70 border border-emerald-100 text-sm">
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="text-xl">${escapeHTML(h.icon || '🎁')}</span>
+                        <div class="min-w-0">
+                          <div class="font-bold text-slate-800 truncate">${escapeHTML(h.title)}</div>
+                          <div class="text-[11px] font-semibold text-slate-500">${escapeHTML(h.date)} • ${escapeHTML(h.time)}</div>
+                        </div>
+                      </div>
+                      <span class="shrink-0 font-extrabold text-xs text-amber-700 bg-amber-100 px-2.5 py-1 rounded-full">-${h.cost} ⭐</span>
+                    </div>
+                  `).join('')}
+                </div>
+              `}
+            </div>
+          </div>
+
+          <!-- Parent Corner Section -->
+          <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border-2 border-slate-200">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h3 class="font-display font-extrabold text-lg sm:text-xl text-slate-800 flex items-center gap-2">
+                <span>🔐</span><span>Góc Phụ Huynh</span>
+              </h3>
+              ${ui.parentUnlocked ? `
+                <button id="btn-lock-parent" type="button"
+                  class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
+                  🔒 Khóa lại
+                </button>
+              ` : ''}
+            </div>
+
+            ${!ui.parentUnlocked ? `
+              <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 text-center space-y-3">
+                <p class="text-sm font-bold text-slate-600">
+                  Khu vực dành cho bố mẹ tùy chỉnh danh sách việc tốt, phần thưởng và sao lưu dữ liệu.
+                </p>
+                <div class="inline-flex flex-wrap items-center justify-center gap-2 bg-white px-4 py-3 rounded-2xl border border-sky-200 shadow-sm">
+                  <span class="font-extrabold text-slate-800 text-base">Phép tính mở khóa: ${ui.mathGate.a} + ${ui.mathGate.b} =</span>
+                  <input id="input-math-gate" type="number" inputmode="numeric" placeholder="?"
+                    class="w-20 px-3 py-2 rounded-xl border-2 border-sky-300 text-center font-extrabold text-base focus:outline-none focus:border-sky-500" />
+                  <button id="btn-unlock-parent" type="button"
+                    class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 active:scale-95 text-white font-extrabold text-sm transition">
+                    Mở khóa
+                  </button>
+                </div>
+              </div>
+            ` : `
+              <div class="space-y-6 animate-pop">
+                <!-- 1. Customize Daily Checklist -->
+                <div class="p-4 rounded-2xl bg-sky-50/60 border border-sky-200">
+                  <h4 class="font-display font-extrabold text-base text-sky-900 mb-3">✅ Tùy chỉnh Phiếu Kiểm Tra Hằng Ngày</h4>
+                  <div class="space-y-2 mb-3 max-h-64 overflow-y-auto pr-1">
+                    ${state.checklistItems.map(item => `
+                      <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-sky-100 text-xs sm:text-sm">
+                        <div class="flex items-center gap-2 min-w-0">
+                          <span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600 font-bold text-[11px] shrink-0">${slotLabels[item.timeSlot] || item.timeSlot}</span>
+                          <span>${escapeHTML(item.icon || '⭐')}</span>
+                          <span class="font-bold text-slate-700 truncate">${escapeHTML(item.text)}</span>
+                        </div>
+                        <button type="button" data-del-check="${escapeHTML(item.id)}"
+                          class="btn-del-check shrink-0 px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs">
+                          Xóa
+                        </button>
+                      </div>
+                    `).join('')}
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                    <select id="new-check-slot" class="sm:col-span-3 px-3 py-2.5 rounded-xl border border-sky-200 bg-white text-sm font-bold text-slate-700">
+                      <option value="morning">🌅 Buổi sáng</option>
+                      <option value="school">🏫 Ở trường</option>
+                      <option value="evening">🌙 Buổi tối</option>
+                    </select>
+                    <input id="new-check-icon" type="text" maxlength="4" value="🌟" placeholder="Icon"
+                      class="sm:col-span-2 px-3 py-2.5 rounded-xl border border-sky-200 bg-white text-center text-sm font-bold" />
+                    <input id="new-check-text" type="text" maxlength="80" placeholder="Nhập việc tốt mới..."
+                      class="sm:col-span-5 px-3 py-2.5 rounded-xl border border-sky-200 bg-white text-sm font-bold text-slate-700" />
+                    <button id="btn-add-check" type="button"
+                      class="sm:col-span-2 py-2.5 px-3 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-sm transition">
+                      + Thêm
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 2. Customize Rewards -->
+                <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
+                  <h4 class="font-display font-extrabold text-base text-amber-900 mb-3">🎁 Tùy chỉnh Kho Quà Của Bé</h4>
+                  <div class="space-y-2 mb-3">
+                    ${state.rewards.map(r => `
+                      <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-amber-100 text-xs sm:text-sm">
+                        <div class="flex items-center gap-2 min-w-0">
+                          <span class="text-lg">${escapeHTML(r.icon || '🎁')}</span>
+                          <span class="font-bold text-slate-700 truncate">${escapeHTML(r.title)}</span>
+                          <span class="text-xs font-extrabold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full shrink-0">${r.cost} ⭐</span>
+                        </div>
+                        <button type="button" data-del-reward="${escapeHTML(r.id)}"
+                          class="btn-del-reward shrink-0 px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs">
+                          Xóa
+                        </button>
+                      </div>
+                    `).join('')}
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                    <input id="new-reward-icon" type="text" maxlength="4" value="🍦" placeholder="Icon"
+                      class="sm:col-span-2 px-3 py-2.5 rounded-xl border border-amber-200 bg-white text-center text-sm font-bold" />
+                    <input id="new-reward-title" type="text" maxlength="70" placeholder="Tên phần thưởng..."
+                      class="sm:col-span-5 px-3 py-2.5 rounded-xl border border-amber-200 bg-white text-sm font-bold text-slate-700" />
+                    <input id="new-reward-cost" type="number" min="1" max="1000" value="20" placeholder="Số sao"
+                      class="sm:col-span-3 px-3 py-2.5 rounded-xl border border-amber-200 bg-white text-sm font-bold text-slate-700" />
+                    <button id="btn-add-reward" type="button"
+                      class="sm:col-span-2 py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm transition">
+                      + Thêm
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 3. Backup, Restore & Reset -->
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                  <h4 class="font-display font-extrabold text-base text-slate-800 mb-3">💾 Sao lưu &amp; Khôi phục dữ liệu (JSON)</h4>
+                  <div class="flex flex-wrap gap-2.5">
+                    <button id="btn-export-json" type="button"
+                      class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm transition active:scale-95">
+                      📥 Tải file sao lưu (.json)
+                    </button>
+                    <button id="btn-copy-json" type="button"
+                      class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-sm transition active:scale-95">
+                      📋 Sao chép mã JSON
+                    </button>
+                    <label class="px-4 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-sm transition active:scale-95 cursor-pointer">
+                      📤 Nhập file JSON
+                      <input id="input-import-file" type="file" accept=".json,application/json" class="hidden" />
+                    </label>
+                    <button id="btn-import-paste" type="button"
+                      class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-sm transition active:scale-95">
+                      📝 Dán mã JSON
+                    </button>
+                    <button id="btn-reset-all" type="button"
+                      class="px-4 py-2.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-extrabold text-sm transition active:scale-95 ml-auto">
+                      🔄 Đặt lại toàn bộ tiến độ
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `}
+          </div>
+        `;
+
+        // Listeners for Redeem Rewards
+        container.querySelectorAll('.btn-redeem-reward').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const reward = state.rewards.find(r => r.id === btn.dataset.redeemId);
+            if (!reward) return;
+            if (getAvailableStars() < reward.cost) return;
+
+            Modal.open({
+              title: '🎁 Xác nhận đổi quà',
+              bodyHTML: `
+                <div class="text-center space-y-2 py-2">
+                  <div class="text-5xl">${escapeHTML(reward.icon || '🎁')}</div>
+                  <p class="font-bold text-slate-800 text-base">${escapeHTML(reward.title)}</p>
+                  <p class="text-sm text-slate-600">Con muốn dùng <strong class="text-amber-600">${reward.cost} ⭐</strong> để đổi phần quà này chứ?</p>
+                </div>
+              `,
+              actions: [
+                {
+                  label: 'Để sau',
+                  className: 'px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm'
+                },
+                {
+                  label: 'Đồng ý đổi quà! 🎉',
+                  className: 'px-5 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm shadow-sm',
+                  onClick: () => {
+                    state.spentStars += reward.cost;
+                    const now = new Date();
+                    state.redeemHistory.unshift({
+                      id: 'h_' + Date.now(),
+                      title: reward.title,
+                      icon: reward.icon,
+                      cost: reward.cost,
+                      date: formatDateVN(getLocalDateStr(now)),
+                      time: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`
+                    });
+                    saveState();
+                    SoundFX.celebrate();
+                    Confetti.launch(110);
+                    showToast(`🎉 Đổi thành công: ${reward.title}! Hãy khoe bố mẹ nhé!`, 'emerald');
+                    renderHeader();
+                    renderRewardsTab();
+                  }
+                }
+              ]
+            });
+          });
+        });
+
+        // Math Gate Unlock / Lock
+        const attemptUnlock = () => {
+          const input = container.querySelector('#input-math-gate');
+          const ans = Number(input?.value);
+          if (ans === ui.mathGate.a + ui.mathGate.b) {
+            ui.parentUnlocked = true;
+            SoundFX.correct();
+            showToast('Đã mở khóa Góc Phụ Huynh 🔓', 'emerald');
+            renderRewardsTab();
+          } else {
+            SoundFX.wrong();
+            showToast('Phép tính chưa đúng rồi, bố mẹ thử lại nhé!', 'amber');
+            generateMathGate();
+            renderRewardsTab();
+          }
+        };
+        container.querySelector('#btn-unlock-parent')?.addEventListener('click', attemptUnlock);
+        container.querySelector('#input-math-gate')?.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') attemptUnlock();
+        });
+        container.querySelector('#btn-lock-parent')?.addEventListener('click', () => {
+          ui.parentUnlocked = false;
+          generateMathGate();
+          SoundFX.pop();
+          renderRewardsTab();
+        });
+
+        // Parent Actions (when unlocked)
+        if (ui.parentUnlocked) {
+          container.querySelector('#btn-add-check')?.addEventListener('click', () => {
+            const slot = container.querySelector('#new-check-slot').value;
+            const icon = container.querySelector('#new-check-icon').value.trim() || '⭐';
+            const text = container.querySelector('#new-check-text').value.trim();
+            if (!text) {
+              showToast('Vui lòng nhập nội dung việc tốt cần thêm.', 'amber');
+              return;
+            }
+            state.checklistItems.push({ id: 'c_' + Date.now(), timeSlot: slot, icon, text });
+            saveState();
+            SoundFX.correct();
+            showToast('Đã thêm mục mới vào Phiếu Kiểm Tra!', 'emerald');
+            renderRewardsTab();
+          });
+
+          container.querySelectorAll('.btn-del-check').forEach(btn => {
+            btn.addEventListener('click', () => {
+              if (state.checklistItems.length <= 1) {
+                showToast('Cần giữ lại ít nhất 1 mục trong Phiếu Kiểm Tra.', 'amber');
+                return;
+              }
+              state.checklistItems = state.checklistItems.filter(i => i.id !== btn.dataset.delCheck);
+              saveState();
+              SoundFX.untick();
+              renderRewardsTab();
+            });
+          });
+
+          container.querySelector('#btn-add-reward')?.addEventListener('click', () => {
+            const icon = container.querySelector('#new-reward-icon').value.trim() || '🎁';
+            const title = container.querySelector('#new-reward-title').value.trim();
+            const cost = parseInt(container.querySelector('#new-reward-cost').value, 10);
+            if (!title || isNaN(cost) || cost < 1) {
+              showToast('Vui lòng nhập tên phần thưởng và số sao hợp lệ (≥ 1).', 'amber');
+              return;
+            }
+            state.rewards.push({ id: 'r_' + Date.now(), icon, title, cost });
+            saveState();
+            SoundFX.correct();
+            showToast('Đã thêm phần thưởng mới vào Kho Quà!', 'emerald');
+            renderRewardsTab();
+          });
+
+          container.querySelectorAll('.btn-del-reward').forEach(btn => {
+            btn.addEventListener('click', () => {
+              state.rewards = state.rewards.filter(r => r.id !== btn.dataset.delReward);
+              saveState();
+              SoundFX.untick();
+              renderRewardsTab();
+            });
+          });
+
+          // Export JSON File
+          container.querySelector('#btn-export-json')?.addEventListener('click', () => {
+            try {
+              const jsonStr = JSON.stringify(state, null, 2);
+              const blob = new Blob([jsonStr], { type: 'application/json' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = `be-van-minh-lop2-${getLocalDateStr()}.json`;
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              URL.revokeObjectURL(url);
+              SoundFX.correct();
+              showToast('Đã tải xuống file sao lưu JSON! 📥', 'emerald');
+            } catch (e) {
+              showToast('Không thể tạo file sao lưu lúc này.', 'rose');
+            }
+          });
+
+          // Copy JSON using execCommand('copy') for maximum iframe/mobile compatibility
+          container.querySelector('#btn-copy-json')?.addEventListener('click', () => {
+            try {
+              const ta = document.createElement('textarea');
+              ta.value = JSON.stringify(state);
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              ta.remove();
+              SoundFX.correct();
+              showToast('Đã sao chép mã JSON vào bộ nhớ tạm! 📋', 'emerald');
+            } catch (e) {
+              showToast('Không thể sao chép tự động, hãy dùng nút Tải file JSON.', 'amber');
+            }
+          });
+
+          // Import JSON File
+          container.querySelector('#input-import-file')?.addEventListener('change', (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => importJSONString(String(reader.result || ''));
+            reader.readAsText(file);
+            e.target.value = '';
+          });
+
+          // Import Paste JSON Modal
+          container.querySelector('#btn-import-paste')?.addEventListener('click', () => {
+            Modal.open({
+              title: '📝 Dán mã JSON sao lưu',
+              bodyHTML: `
+                <p class="text-xs text-slate-500 mb-2">Dán đoạn mã JSON đã sao chép từ máy khác vào ô bên dưới:</p>
+                <textarea id="modal-json-textarea" rows="6" placeholder='{"childName": ...}'
+                  class="w-full p-3 rounded-2xl border-2 border-slate-200 focus:border-sky-400 focus:outline-none text-xs font-mono"></textarea>
+              `,
+              actions: [
+                { label: 'Hủy', className: 'px-4 py-2 rounded-2xl bg-slate-100 text-slate-700 font-bold text-sm' },
+                {
+                  label: 'Khôi phục dữ liệu',
+                  className: 'px-4 py-2 rounded-2xl bg-sky-500 text-white font-extrabold text-sm',
+                  onClick: () => {
+                    const text = document.getElementById('modal-json-textarea')?.value || '';
+                    importJSONString(text);
+                  }
+                }
+              ]
+            });
+          });
+
+          // Reset All Progress (Custom Modal Confirmation)
+          container.querySelector('#btn-reset-all')?.addEventListener('click', () => {
+            Modal.open({
+              title: '⚠️ Đặt lại toàn bộ tiến độ?',
+              bodyHTML: `
+                <p class="text-sm text-slate-600 font-semibold">
+                  Toàn bộ số sao, bài học đã hoàn thành, lịch sử phiếu bé ngoan và lịch sử đổi quà sẽ được đặt lại về ban đầu. Bố mẹ có chắc chắn không?
+                </p>
+              `,
+              actions: [
+                { label: 'Không, giữ nguyên', className: 'px-4 py-2.5 rounded-2xl bg-slate-100 text-slate-700 font-bold text-sm' },
+                {
+                  label: 'Đặt lại tất cả',
+                  className: 'px-4 py-2.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-extrabold text-sm',
+                  onClick: () => {
+                    state = getDefaultState();
+                    saveState();
+                    ui.selectedLessonId = 1;
+                    ui.lessonStep = 1;
+                    resetQuizSessionForLesson(1);
+                    SoundFX.pop();
+                    showToast('Đã đặt lại tiến độ về ban đầu.', 'sky');
+                    renderActiveTab();
+                  }
+                }
+              ]
+            });
+          });
+        }
+      }
+
+      function importJSONString(raw) {
+        try {
+          const parsed = JSON.parse(raw.trim());
+          if (!parsed || typeof parsed !== 'object' || !('dailyChecks' in parsed) || !('completedLessons' in parsed)) {
+            throw new Error('Invalid format');
+          }
+          const def = getDefaultState();
+          state = {
+            ...def,
+            ...parsed,
+            checklistItems: Array.isArray(parsed.checklistItems) && parsed.checklistItems.length > 0 ? parsed.checklistItems : def.checklistItems,
+            rewards: Array.isArray(parsed.rewards) ? parsed.rewards : def.rewards,
+            redeemHistory: Array.isArray(parsed.redeemHistory) ? parsed.redeemHistory : []
+          };
+          saveState();
+          ui.selectedLessonId = getNextSuggestedLessonId();
+          SoundFX.celebrate();
+          showToast('Khôi phục dữ liệu thành công! 🎉', 'emerald');
+          renderActiveTab();
+        } catch (e) {
+          SoundFX.wrong();
+          showToast('File hoặc mã JSON không đúng định dạng của ứng dụng.', 'rose');
+        }
+      }
+
+      /* =====================================================================
+         9. GLOBAL INTERACTIONS & INITIALIZATION
+         ===================================================================== */
+      // Rename Child Modal
+      document.getElementById('btn-edit-name').addEventListener('click', () => {
+        SoundFX.pop();
+        Modal.open({
+          title: '✏️ Đổi tên của bé',
+          bodyHTML: `
+            <p class="text-sm text-slate-600 mb-3">Nhập tên thân mật của con để ứng dụng gửi lời chào mỗi ngày nhé:</p>
+            <input id="modal-child-name-input" type="text" maxlength="25" value="${escapeHTML(state.childName)}"
+              placeholder="VD: Bé Minh, Bé Bống..."
+              class="w-full px-4 py-3 rounded-2xl border-2 border-sky-200 focus:border-sky-500 focus:outline-none font-extrabold text-base text-slate-800" />
+          `,
+          actions: [
+            { label: 'Hủy', className: 'px-4 py-2.5 rounded-2xl bg-slate-100 text-slate-700 font-bold text-sm' },
+            {
+              label: 'Lưu tên bé ⭐',
+              className: 'px-5 py-2.5 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-sm',
+              onClick: () => {
+                const name = document.getElementById('modal-child-name-input')?.value.trim();
+                if (name) {
+                  state.childName = name;
+                  saveState();
+                  SoundFX.correct();
+                  showToast(`Chào mừng ${name} đến với Bé Văn Minh! 🌟`, 'sky');
+                  renderActiveTab();
+                }
+              }
+            }
+          ]
+        });
+        setTimeout(() => document.getElementById('modal-child-name-input')?.focus(), 80);
+      });
+
+      // Sound Toggle
+      document.getElementById('btn-sound-toggle').addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        saveState();
+        renderHeader();
+        if (state.soundEnabled) {
+          SoundFX.correct();
+          showToast('Đã bật âm thanh vui nhộn 🔊', 'sky');
+        } else {
+          SpeechHelper.stop();
+          showToast('Đã tắt âm thanh 🔇', 'amber');
+        }
+      });
+
+      // Tab Navigation Listeners (Desktop & Mobile)
+      document.querySelectorAll('[data-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Preload voices on browsers that load speechSynthesis asynchronously
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.getVoices(); } catch (e) {}
+      }
+
+      // Boot App on Load
+      window.addEventListener('DOMContentLoaded', () => {
+        updateNavigationUI();
+        renderActiveTab();
+      });
+    })();
+  </script>
+</body>
+</html>
